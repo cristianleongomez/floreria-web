@@ -1,0 +1,171 @@
+/* ============================================================
+   CAJA DE REGALO + RAMOS ETERNOS  (capa nueva)
+   ============================================================ */
+/* ---------- Botón "Mi caja" en la barra ---------- */
+#nav{justify-content:flex-start}
+#menu{margin-left:auto}
+#giftBtn{
+  display:flex;align-items:center;gap:.5rem;margin-left:.6rem;padding:.42rem .85rem .42rem .7rem;border-radius:999px;
+  color:#4b1d5e;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(135deg,#f9d46b,#d6338f);box-shadow:0 4px 14px rgba(214,51,143,.45),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .2s,box-shadow .2s;
+}
+#giftBtn:hover,#giftBtn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(214,51,143,.55),inset 0 1px 0 rgba(255,255,255,.5);outline:none}
+#giftBtn svg{width:22px;height:22px;display:block}
+#giftBtn b{
+  min-width:21px;height:21px;padding:0 .35rem;border-radius:999px;background:#d94f7a;color:#fff;
+  font-size:.74rem;display:grid;place-items:center;box-shadow:0 0 0 2px #fff0f8;
+}
+#giftBtn b[data-n="0"]{display:none}
+#giftBtn.pop{animation:giftPop .65s cubic-bezier(.2,1.5,.4,1)}
+@keyframes giftPop{0%{transform:scale(1)}35%{transform:scale(1.22) rotate(-6deg)}70%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
+@media (max-width:1240px){#giftBtn{margin-left:auto;padding:.4rem .6rem}#giftBtn span{display:none}}
+
+/* ---------- Aviso al agregar ---------- */
+#gtoast{
+  position:fixed;left:50%;bottom:18px;z-index:60;transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:.7rem;max-width:min(94vw,460px);padding:.65rem .75rem .65rem 1rem;border-radius:999px;
+  background:rgba(40,20,10,.94);color:#fff0f8;font:.92rem system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.4);
+  border:1px solid rgba(255,214,120,.45);transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1);
+}
+#gtoast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#gtoast .gt-ico{width:30px;height:30px;flex:none;display:block}
+#gtoast .gt-txt{line-height:1.3;min-width:0}
+#gtoast .gt-txt b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+#gtoast .gt-txt small{color:#ffd98a}
+#gtoast a{flex:none;padding:.45rem .9rem;border-radius:999px;background:linear-gradient(135deg,#f9d46b,#d6338f);color:#4b1d5e;font-weight:700;font-size:.84rem;text-decoration:none}
+
+/* ---------- Botones "Agregar a mi caja" dentro de fichas ---------- */
+#m-gift,.btn-gift{
+  display:inline-block;padding:.6em 1.2em;border-radius:999px;border:0;cursor:pointer;font:inherit;font-size:.95rem;font-weight:600;margin:.2rem;
+  background:linear-gradient(135deg,#f9d46b,#d6338f) !important;color:#4b1d5e !important;box-shadow:0 6px 16px rgba(214,51,143,.4);
+}
+#m-gift:hover,.btn-gift:hover{transform:translateY(-2px)}
+
+/* ---------- Estante de ramos eternos (dentro de la tienda) ---------- */
+.shelf.eterno h3{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+.etag{
+  font-size:.7rem;letter-spacing:.08em;text-transform:none;padding:.22rem .65rem;border-radius:999px;
+  background:linear-gradient(135deg,#f9d46b,#d6338f);color:#4b1d5e;font-weight:700;box-shadow:0 3px 10px rgba(214,51,143,.4);
+}
+.eitem{
+  all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:132px;padding:.3rem .2rem 0;text-align:center;
+  opacity:0;transform:translateY(24px);
+}
+#shop.open .eitem{animation:rise .6s ease forwards;animation-delay:calc(var(--i) * 70ms + 500ms)}
+.epot{display:block;width:84px;height:100px;filter:drop-shadow(0 7px 5px rgba(0,0,0,.25));transition:transform .25s}
+.epot svg{width:100%;height:100%;display:block}
+.eitem:hover .epot,.eitem:focus-visible .epot{transform:translateY(-8px) scale(1.1) rotate(-3deg)}
+.eitem b{font-weight:normal;font-size:.95rem;margin-top:.35rem;line-height:1.25}
+.eitem small{color:#8a3aa8;font-size:.85rem}
+
+/* ---------- Ficha de ramo eterno ---------- */
+#em{position:fixed;inset:0;z-index:11;display:none;align-items:center;justify-content:center;background:rgba(30,15,5,.62);padding:calc(var(--nav-h,64px) + .6rem) 1rem 1rem}
+#em.show{display:flex}
+.ecard{
+  position:relative;background:var(--cream);border-radius:20px;max-width:430px;width:100%;max-height:calc(100vh - var(--nav-h,64px) - 1.6rem);overflow-y:auto;
+  padding:1.4rem 1.4rem 1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.5);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.ecard .ex{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:rgba(120,40,120,.1);color:#6b3aa8;font-size:1rem}
+.e-art{display:grid;place-items:center;border-radius:16px;padding:.8rem;margin-bottom:.8rem}
+.e-art svg{width:150px;height:180px;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.22))}
+.e-tag{display:inline-block;font-size:.74rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;background:linear-gradient(135deg,#f9d46b,#d6338f);color:#4b1d5e}
+.ecard h4{font-family:Georgia,serif;font-weight:normal;font-size:1.5rem;color:#6a1f7a;margin:.5rem 0 .3rem}
+.ecard p.ed{line-height:1.6;color:#5d2f73;font-size:.94rem}
+.e-h{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#b0307f;margin:1rem 0 .5rem}
+.e-price{font-family:Georgia,serif;font-size:1.9rem;color:#6a1f7a;margin:.7rem 0 .1rem}
+.e-price small{display:block;font:.8rem system-ui,sans-serif;color:#8d5fa0}
+.e-feat{list-style:none;display:grid;gap:.1rem;margin-top:.1rem}
+.e-feat li{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;font-size:.88rem;line-height:1.4;padding:.45rem 0;border-bottom:1px solid rgba(120,40,120,.08)}
+.e-feat li span:first-child{color:#b0307f;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding-top:.1rem}
+.e-act{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.e-note{font-size:.76rem;color:#8d5fa0;font-style:italic;margin-top:.9rem;line-height:1.4}
+
+/* ---------- Página "Arma tu regalo" (antes Contacto) ---------- */
+.gwrap{display:grid;grid-template-columns:1.05fr .95fr;gap:1.4rem;margin-top:2.2rem;align-items:start}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr}}
+.gbox{
+  position:relative;border-radius:24px;padding:1.2rem 1.2rem 1.4rem;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 55%),
+    linear-gradient(160deg,#fff0f5,#ffe3ee 55%,#ffd6e6);
+  border:1px solid rgba(217,79,122,.28);box-shadow:0 18px 44px rgba(217,79,122,.16);
+}
+.gbox.bump{animation:gbBump .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes gbBump{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.gbox.shake{animation:gbShake .5s}
+@keyframes gbShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gbox h3{font-family:Georgia,serif;font-weight:normal;font-size:1.4rem;color:#7a2147;text-align:center;margin-top:.2rem}
+.gbox h3 small{display:block;font:.82rem system-ui,sans-serif;color:#b0587a;margin-top:.15rem}
+.gb-art{max-width:340px;margin:0 auto}
+.gbsvg{width:100%;height:auto;display:block;overflow:visible}
+.gbsvg .pk{animation:gbFloat 3.4s ease-in-out infinite alternate}
+.gbsvg .pk.p2{animation-delay:-1s}.gbsvg .pk.p3{animation-delay:-2s}.gbsvg .pk.p4{animation-delay:-.5s}.gbsvg .pk.p5{animation-delay:-1.5s}
+@keyframes gbFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.gbsvg .sp{animation:gbSpark 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gbsvg .sp.s2{animation-delay:-.8s}.gbsvg .sp.s3{animation-delay:-1.6s}
+@keyframes gbSpark{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+#gb-list{list-style:none;display:grid;gap:.55rem;margin-top:.8rem}
+#gb-list li{
+  display:grid;grid-template-columns:48px 1fr auto auto 30px;gap:.6rem;align-items:center;
+  background:rgba(255,255,255,.82);border:1px solid rgba(217,79,122,.18);border-radius:14px;padding:.5rem .6rem;
+  animation:gbIn .4s ease both;
+}
+@keyframes gbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#gb-list .gi{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#fff,#ffeef4);display:grid;place-items:center}
+#gb-list .gi svg{width:40px;height:40px;display:block;overflow:visible}
+#gb-list .gt b{display:block;font-family:Georgia,serif;font-weight:normal;font-size:.98rem;color:#6a1f7a;line-height:1.2}
+#gb-list .gt small{color:#8d5fa0;font-size:.8rem}
+.gq{display:flex;align-items:center;gap:.15rem;background:#fff;border-radius:999px;border:1px solid rgba(120,40,120,.2)}
+.gq button{all:unset;cursor:pointer;width:26px;height:26px;text-align:center;line-height:26px;font-size:1.05rem;color:#6b3aa8;border-radius:50%}
+.gq button:hover{background:#ffe3ee}
+.gq span{min-width:1.1rem;text-align:center;font-size:.88rem;font-weight:600;color:#6a1f7a}
+#gb-list .gp{font-weight:700;color:#7a2147;font-size:.92rem;white-space:nowrap}
+#gb-list .gx{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;color:#9a2a2a;font-size:.9rem}
+#gb-list .gx:hover{background:#fbe4e4}
+@media (max-width:560px){
+  #gb-list li{grid-template-columns:44px 1fr 28px;grid-template-areas:"i t x" "i q p"}
+  #gb-list .gi{grid-area:i;width:44px;height:44px}#gb-list .gt{grid-area:t}#gb-list .gx{grid-area:x}
+  #gb-list .gq{grid-area:q;justify-self:start}#gb-list .gp{grid-area:p;justify-self:end}
+}
+.gb-empty{text-align:center;color:#a0587a;font-size:.93rem;line-height:1.55;padding:1rem .5rem .3rem}
+.gb-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:1rem;padding-top:.9rem;border-top:1px dashed rgba(217,79,122,.4)}
+.gb-total span{color:#7a2147;font-size:.92rem}
+.gb-total b{font-family:Georgia,serif;font-weight:normal;font-size:1.8rem;color:#7a2147}
+.gb-note{font-size:.76rem;color:#a0587a;margin-top:.3rem}
+.gb-clear{all:unset;cursor:pointer;display:block;margin:.7rem auto 0;font-size:.82rem;color:#b0587a;text-decoration:underline}
+.panel2{margin-top:1.1rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.1rem 1.1rem 1.2rem;box-shadow:0 10px 26px rgba(120,40,120,.07)}
+.panel2 h3{font-family:Georgia,serif;font-weight:normal;font-size:1.2rem;color:#6a1f7a}
+.panel2 .sub{font-size:.88rem;color:#86408f;margin:.2rem 0 .8rem}
+.extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.xcard{
+  all:unset;box-sizing:border-box;cursor:pointer;background:#fff3f9;border:1px solid var(--line);border-radius:14px;padding:.7rem .6rem;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:.1rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.xcard:hover,.xcard:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 22px rgba(120,40,120,.14)}
+.xcard svg{width:46px;height:46px;display:block;overflow:visible}
+.xcard b{font-family:Georgia,serif;font-weight:normal;font-size:.92rem;color:#6a1f7a;margin-top:.2rem;line-height:1.2}
+.xcard small{font-size:.76rem;color:#8d5fa0}
+.xcard i{font-style:normal;font-size:.82rem;font-weight:700;color:#b0307f;margin-top:.2rem}
+.xcard em{font-style:normal;font-size:.74rem;font-weight:700;color:#4b1d5e;background:linear-gradient(135deg,#f9d46b,#d6338f);border-radius:999px;padding:.18rem .6rem;margin-top:.35rem}
+.seguir{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.seguir .btn{flex:1 1 140px;font-size:.88rem;padding:.7rem 1rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:.65rem .5rem;border-radius:12px;border:1px solid rgba(120,40,120,.28);font-size:.9rem;color:#6b3aa8;background:#fffafd;transition:all .2s}
+.seg input:checked+span{background:#6b3aa8;color:#fff0f8;border-color:#6b3aa8;box-shadow:0 4px 12px rgba(120,40,120,.3)}
+.seg input:focus-visible+span{outline:3px solid rgba(214,51,143,.5)}
+.form .hint{font-size:.78rem;color:#8d5fa0;margin:-.3rem 0 .9rem;line-height:1.4}
+.gerr{display:none;margin-top:.8rem;padding:.7rem .9rem;border-radius:12px;background:#fbe4e4;color:#9a2a2a;font-size:.9rem}
+.gerr.show{display:block}
+#rg-ok{display:none;margin-top:1rem;padding:1rem;border-radius:14px;background:#e6f6ec;color:#1d6b3a;font-size:.93rem;line-height:1.5}
+#rg-ok.show{display:block}
+#rg-ok a{color:#146030;font-weight:700}
+#rg-ok button{all:unset;cursor:pointer;display:block;margin-top:.6rem;font-size:.84rem;color:#146030;text-decoration:underline}
+.sec-t{font-family:Georgia,serif;font-weight:normal;font-size:1.5rem;color:#6a1f7a;margin:3rem 0 .2rem}
+.cinfo2{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1rem}
+@media (max-width:760px){.cinfo2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gbsvg .pk,.gbsvg .sp,#giftBtn.pop,.gbox.bump,.gbox.shake{animation:none}#gb-list li{animation:none}}
+
+.grid.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}

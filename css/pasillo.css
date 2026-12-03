@@ -1,0 +1,49 @@
+/* ============================================================
+   PASILLO 3D del interior (#pasillo, dentro de #shop)
+   Con #shop.p3d-on se ve el pasillo; sin esa clase, el catálogo en lista.
+   ============================================================ */
+#pasillo{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:2;overflow:hidden;display:none;background:#e6c6a4}
+#shop.p3d-on #pasillo{display:block}
+#shop.p3d-on{overflow:hidden}
+#shop.p3d-on > .welcome,#shop.p3d-on > .shelves{visibility:hidden}
+
+.p3-vista{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.p3-vista canvas{display:block;width:100%;height:100%}
+/* motas y pétalos */
+.p3-aire{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+/* puntos sobre las flores que se pueden tocar */
+.p3-puntos{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .25s}
+.p3-puntos.fundiendo{opacity:0}
+.p3-punto{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.p3-punto::before,.p3-punto::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%}
+.p3-punto::before{background:#fff8e8;box-shadow:0 0 0 3px rgba(255,214,130,.55),0 2px 8px rgba(20,12,4,.6)}
+.p3-punto::after{border:1.5px solid #ffe7b4;animation:p3-pulso 2.4s ease-out infinite}
+.p3-punto:hover::before{background:var(--dj-miel)}
+.p3-punto:focus-visible{outline:3px solid var(--dj-miel);outline-offset:0;border-radius:50%}
+@keyframes p3-pulso{from{transform:scale(1);opacity:.95}to{transform:scale(3);opacity:0}}
+.p3-vista.toca{cursor:pointer}
+.p3-vista.arrastra{cursor:grabbing}
+.p3-vista:focus-visible{outline:3px solid var(--dj-miel);outline-offset:-3px}
+/* viñeta cálida */
+#pasillo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(74,42,16,.34)}
+
+.p3-tag{position:absolute;left:0;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.1rem;max-width:min(260px,80vw);padding:.5rem .9rem;pointer-events:none;text-align:center;
+  border-radius:14px;background:rgba(251,246,236,.94);border:1px solid var(--vidrio-borde);box-shadow:0 14px 28px -12px rgba(20,12,4,.65);color:var(--dj-tinta);font-family:var(--dj-texto)}
+.p3-tag[hidden]{display:none}
+.p3-tag b{font:600 1rem var(--dj-titulo);color:var(--dj-bosque);line-height:1.2}
+.p3-tag span{font-size:.86rem;font-weight:800;color:var(--dj-arcilla)}
+
+.p3-ayuda{position:absolute;left:50%;bottom:1rem;z-index:2;translate:-50% 0;width:max-content;max-width:calc(100% - 2rem);padding:.55rem 1rem;pointer-events:none;text-align:center;
+  border-radius:999px;background:rgba(23,48,31,.72);border:1px solid rgba(251,246,236,.4);color:var(--dj-crema);font:600 .82rem var(--dj-texto);transition:opacity .6s}
+.p3-ayuda.ida{opacity:0}
+
+.p3-modo,.p3-volver{cursor:pointer;border-radius:999px;border:1px solid var(--vidrio-borde);background:rgba(251,246,236,.9);color:var(--dj-bosque);padding:.5rem .9rem;font:700 .78rem var(--dj-texto);box-shadow:0 10px 20px -10px rgba(20,12,4,.6)}
+.p3-modo:hover,.p3-volver:hover{background:#fff}
+.p3-modo:focus-visible,.p3-volver:focus-visible{outline:3px solid var(--dj-miel);outline-offset:2px}
+.p3-modo{position:absolute;right:.8rem;top:.8rem;z-index:3}
+.p3-volver{display:block;margin:.8rem auto 0}
+.p3-volver[hidden],#shop.p3d-on .p3-volver{display:none}
+
+.p3-carga{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:var(--dj-bosque);font:600 1.2rem var(--dj-titulo)}
+.p3-carga[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.p3-ayuda,.p3-puntos{transition:none}.p3-punto::after{animation:none;opacity:0}}

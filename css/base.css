@@ -1,0 +1,137 @@
+  :root{
+    --wood:#7a4a28; --wood-dark:#5a3318; --cream:#fff6e8; --rose:#d94f7a; --leaf:#3f7d4e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#111;font-family:Georgia,"Times New Roman",serif}
+
+  /* ---------- FACHADA ---------- */
+  #facade{position:fixed;inset:0;overflow:hidden;background:#bcd9f2;display:grid;place-items:center}
+  /* Relleno de los bordes (cielo arriba, vereda abajo) para no recortar la fachada */
+  #bg{position:absolute;inset:0;background:linear-gradient(#5f9fe0 0%,#a9d0f3 42%,#c9b8a6 52%,#8c7260 70%,#4e3f36 100%)}
+  /* El escenario mantiene la proporción de la foto (1371x768) y SIEMPRE se ve completa */
+  #stage{
+    --w:min(100vw, calc(100vh * 1024 / 572));
+    position:relative;z-index:1;
+    width:var(--w);height:calc(var(--w) * 572 / 1024);
+    transform-origin:49.6% 66.4%;         /* centro exacto de la puerta */
+    transition:transform 1.9s cubic-bezier(.65,.02,.3,1);
+    will-change:transform;
+    box-shadow:0 0 40px rgba(0,0,0,.35);
+  }
+  #stage img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+  
+  /* Zona clicable de la puerta (en % de la foto) */
+  #door{
+    position:absolute;left:43.2%;top:47.5%;width:12.8%;height:37.8%;
+    border:0;background:transparent;cursor:pointer;border-radius:3px;
+    outline:none;
+  }
+  #door::before{
+    content:"";position:absolute;inset:-4px;border-radius:6px;
+    box-shadow:0 0 0 2px rgba(255,236,150,.9),0 0 30px 10px rgba(255,200,40,.8);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  #door:hover::before,#door:focus-visible::before{
+    box-shadow:0 0 0 3px #fff,0 0 40px 14px rgba(255,190,90,.95);animation:none;
+  }
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+  #hint{
+    position:absolute;left:49.6%;top:38.5%;transform:translate(-50%,-100%);z-index:6;
+    background:rgba(40,20,10,.82);color:#fff;padding:.45em 1em;border-radius:999px;
+    font-size:clamp(12px,1.5vw,18px);letter-spacing:.04em;white-space:nowrap;pointer-events:none;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-112%)}}
+  #stage.zoom #hint,#stage.zoom #door::before{opacity:0;transition:opacity .3s}
+
+  /* Destello cálido al cruzar el umbral */
+  #flash{
+    position:fixed;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 55%,#fff1d0 0%,#ffd9a0 45%,#8a5a30 100%);
+    transition:opacity .6s ease;
+  }
+  #flash.on{opacity:1}
+
+  #picker{
+    position:fixed;left:12px;bottom:12px;z-index:5;background:rgba(0,0,0,.65);color:#fff;
+    padding:.5em .8em;border-radius:8px;font:13px system-ui,sans-serif;display:none;
+  }
+  #picker input{max-width:200px;color:#fff}
+
+  /* ---------- INTERIOR ---------- */
+  #shop{
+    position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;
+    transition:opacity .9s ease .1s;
+    background:
+      radial-gradient(ellipse at 50% 0%,#fff3dc 0%,#f3dcc0 55%,#d9b68f 100%);
+    color:#3b2412;
+  }
+  #shop.open{opacity:1;visibility:visible}
+  header.bar{
+    position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding:.8rem 1.2rem;background:linear-gradient(#5a3318,#7a4a28);color:var(--cream);
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  header.bar h1{font-size:clamp(1.1rem,3.5vw,1.7rem);font-weight:normal;letter-spacing:.05em}
+  header.bar h1 span{color:#ffb6cb}
+  #exit{
+    background:transparent;border:1px solid rgba(255,246,232,.6);color:var(--cream);
+    padding:.4em .9em;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;
+  }
+  #exit:hover{background:rgba(255,255,255,.15)}
+  .welcome{text-align:center;padding:1.6rem 1rem .4rem}
+  .welcome h2{font-size:clamp(1.3rem,4vw,2.1rem);font-weight:normal}
+  .welcome p{opacity:.75;margin-top:.3rem;font-style:italic}
+
+  .shelves{max-width:1100px;margin:0 auto;padding:1rem 1rem 4rem}
+  .shelf{position:relative;margin:1.2rem 0 2.6rem}
+  .shelf h3{font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wood-dark);margin:0 0 .5rem .4rem}
+  .items{
+    display:flex;gap:1rem;align-items:flex-end;justify-content:center;flex-wrap:wrap;
+    padding:0 1rem;min-height:110px;
+  }
+  /* tabla de madera */
+  .shelf::after{
+    content:"";display:block;height:18px;border-radius:3px;
+    background:linear-gradient(#a8693a,#7a4a28 60%,#5a3318);
+    box-shadow:0 10px 18px rgba(0,0,0,.28);
+  }
+  .item{
+    all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+    width:128px;padding:.3rem .2rem 0;text-align:center;
+    opacity:0;transform:translateY(24px);
+  }
+  #shop.open .item{animation:rise .6s ease forwards;animation-delay:calc(var(--i) * 70ms + 700ms)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .pot{font-size:64px;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25));transition:transform .25s}
+  .item:hover .pot,.item:focus-visible .pot{transform:translateY(-8px) scale(1.12) rotate(-3deg)}
+  .item b{font-weight:normal;font-size:.95rem;margin-top:.35rem}
+  .item small{color:#7a4a28;font-size:.85rem}
+
+  /* ---------- DETALLE ---------- */
+  #modal{
+    position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;
+    background:rgba(30,15,5,.6);padding:1rem;
+  }
+  #modal.show{display:flex}
+  .card{
+    background:var(--cream);border-radius:16px;max-width:380px;width:100%;padding:1.6rem;
+    text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);color:#3b2412;
+  }
+  .card .big{font-size:110px;line-height:1}
+  .card h4{font-size:1.5rem;font-weight:normal;margin:.4rem 0}
+  .card p{opacity:.8;margin-bottom:.8rem}
+  .card .price{font-size:1.3rem;color:var(--rose);margin-bottom:1rem}
+  .card a,.card button{
+    display:inline-block;padding:.6em 1.2em;border-radius:999px;border:0;cursor:pointer;
+    font:inherit;font-size:.95rem;text-decoration:none;margin:.2rem;
+  }
+  .card a{background:#25a85a;color:#fff}
+  .card button{background:#e8d9c4;color:#3b2412}
+
+  @media (prefers-reduced-motion:reduce){
+    #stage{transition-duration:.01s}
+    #door::before,#hint{animation:none}
+    #shop.open .item{animation-duration:.01s;animation-delay:0s}
+  }

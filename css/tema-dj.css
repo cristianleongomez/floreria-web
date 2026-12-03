@@ -1,0 +1,90 @@
+/* ============ TEMA D.J · rosado, brillante y romántico (capa nueva) ============ */
+:root{
+  --ink:#4b1d5e;--gold:#f2b81c;--paper:#fff3f9;--line:rgba(176,48,127,.2);
+  --pk:#d6338f;--pk2:#f06bb6;--pu:#6b3aa8;--bl:#2f8ee0;--pkbg:#ffe3f1;
+  --script:"Great Vibes","Dancing Script","Brush Script MT","Segoe Script",cursive;
+  --script2:"Dancing Script","Great Vibes","Segoe Script",cursive;
+}
+/* ---- barra superior ---- */
+#nav{background:linear-gradient(180deg,rgba(255,240,249,.95),rgba(255,214,236,.9));border-bottom:1px solid rgba(214,51,143,.28);box-shadow:0 6px 24px rgba(180,40,120,.18)}
+#nav .brand{color:#b0307f;font-family:var(--script);font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.01em;gap:.5rem;text-shadow:0 1px 0 #fff}
+#nav .brand svg{width:auto;height:calc(var(--nav-h) - 18px);flex:none;filter:drop-shadow(0 2px 3px rgba(107,58,168,.35))}
+#menu a{color:#6b2a9a;font-weight:600}
+#menu a:hover,#menu a:focus-visible{color:#b0307f;background:rgba(214,51,143,.1)}
+#menu a[aria-current="page"]{color:#b0307f}
+#menu a::after{background:linear-gradient(90deg,var(--pk),var(--pu))}
+#menu a.admin{border:1px solid rgba(107,58,168,.55);color:#6b3aa8}
+#menu a.admin:hover,#menu a.admin[aria-current="page"]{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff}
+#burger{border:1px solid rgba(107,58,168,.45)}
+#burger span,#burger span::before,#burger span::after{background:#6b3aa8}
+@media (max-width:1240px){#menu{background:rgba(255,236,247,.97);border-bottom:1px solid rgba(214,51,143,.28)}#menu a[aria-current="page"]{background:rgba(214,51,143,.1)}}
+#giftBtn{color:#fff;background:linear-gradient(135deg,var(--pk2),var(--pu));box-shadow:0 4px 14px rgba(214,51,143,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+#giftCount{background:#f2b81c;color:#4b1d5e}
+/* ---- páginas: fondo rosado con luces y corazones ---- */
+.page{
+  background:
+    radial-gradient(circle at 10% 6%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 26%),
+    radial-gradient(circle at 92% 18%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 20%),
+    radial-gradient(circle at 70% 92%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 24%),
+    linear-gradient(160deg,#ffe9f4 0%,#ffcfe7 55%,#f8b8dc 100%);
+  color:var(--ink);
+}
+.page::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23fff' opacity='.75'%3E%3Cpath d='M40 40c-9-14-30-4-20 12 6 9 20 16 20 16s14-7 20-16c10-16-11-26-20-12z'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.5'%3E%3Cpath d='M200 150c-7-11-24-3-16 10 5 7 16 12 16 12s11-5 16-12c8-13-9-21-16-10z'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='140' cy='70' r='9' opacity='.45'/%3E%3Ccircle cx='60' cy='200' r='14' opacity='.35'/%3E%3Ccircle cx='230' cy='30' r='6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E")}
+.page .wrap{position:relative;z-index:1}
+.eyebrow{color:#b0307f;font-weight:600}
+.page h2{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,8vw,5rem);line-height:1.05;max-width:none;
+  background:linear-gradient(90deg,#d6338f,#9b3ab8 55%,#6b3aa8);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.7));padding:.05em .1em .1em 0}
+.page .lead{color:#5d2f73}
+.rule{background:linear-gradient(90deg,var(--bl),var(--pk),var(--pu));width:90px}
+.card2{background:rgba(255,255,255,.88);border:1px solid rgba(214,51,143,.22);border-radius:22px;box-shadow:0 12px 28px rgba(180,40,120,.12)}
+.card2:hover{box-shadow:0 18px 36px rgba(180,40,120,.22)}
+.card2 h3,.cbox b,.tl h3,.form h3,.panel h3{font-family:var(--script2);font-weight:700;color:#a8266f}
+.card2 h3{font-size:1.45rem}
+.card2 p,.cbox span,.cbox a,.tl p,.hours{color:#5d2f73}
+.hours dt{color:#7a2a8f}
+.band{background:linear-gradient(135deg,#d6338f,#9b3ab8 55%,#6b3aa8);color:#fff}
+.band h3{font-family:var(--script2);font-weight:700;color:#ffe7a3;font-size:1.7rem}
+/* ---- botones ---- */
+.btn{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff;box-shadow:0 8px 20px rgba(214,51,143,.38)}
+.btn:hover{box-shadow:0 12px 26px rgba(214,51,143,.5)}
+.btn.ghost{background:rgba(255,255,255,.6);color:#6b3aa8;border:1px solid rgba(107,58,168,.45);box-shadow:none}
+.btn.ghost:hover{background:#fff}
+.btn.wa{background:#25a85a;color:#fff;box-shadow:0 8px 20px rgba(37,168,90,.3)}
+.btn.danger{background:#fde4ee;color:#a02050}
+.fld input,.fld select,.fld textarea{background:#fffafd;border:1px solid rgba(176,48,127,.3)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--pk);box-shadow:0 0 0 4px rgba(214,51,143,.18)}
+.fld label{color:#86408f}
+.form,.panel,.stat,.cbox,.tl .box{background:rgba(255,255,255,.9);border-color:rgba(214,51,143,.2);box-shadow:0 12px 28px rgba(180,40,120,.1)}
+.cbox .ico{background:linear-gradient(135deg,#ffe0f0,#ffb3da)}
+.tl::before{border-color:var(--pk);box-shadow:0 0 0 5px rgba(214,51,143,.18)}
+.timeline::before{background:linear-gradient(var(--bl),var(--pk) 55%,var(--pu))}
+.tl .when{color:#b0307f}
+.tabs{background:rgba(214,51,143,.1)}
+.tabs button{color:#6b2a9a}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff}
+.mapbox{background:repeating-linear-gradient(0deg,rgba(176,48,127,.07) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(176,48,127,.07) 0 1px,transparent 1px 34px),linear-gradient(135deg,#ffe0f0,#ffc4e1)}
+.socials a{border-color:rgba(107,58,168,.4);color:#6b3aa8}
+.socials a:hover{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff}
+/* ---- tarjeta de marca (logo + frase) ---- */
+.marca{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.2rem}
+.marca svg{width:clamp(96px,22vw,150px);height:auto;filter:drop-shadow(0 6px 8px rgba(107,58,168,.35))}
+.marca p{font-family:var(--script);font-size:clamp(1.8rem,5vw,2.8rem);color:#b0307f;line-height:1.1;text-shadow:0 1px 0 #fff}
+.marca small{display:block;font:600 .9rem system-ui,sans-serif;letter-spacing:.04em;color:#6b3aa8;margin-top:.4rem}
+/* ---- interior de la tienda (solo colores; el código original no se toca) ---- */
+#shop{background:radial-gradient(circle at 12% 4%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 28%),radial-gradient(circle at 88% 20%,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 22%),linear-gradient(165deg,#ffeaf5 0%,#ffcfe7 55%,#f6b1d8 100%);color:#4b1d5e}
+header.bar{background:linear-gradient(135deg,#d6338f,#9b3ab8 60%,#6b3aa8);box-shadow:0 4px 14px rgba(107,58,168,.4)}
+header.bar h1{font-family:var(--script);font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:.01em}
+header.bar h1 span{color:#ffe7a3}
+#exit{border-color:rgba(255,255,255,.7)}
+.welcome h2{font-family:var(--script);font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);background:linear-gradient(90deg,#d6338f,#6b3aa8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.7));padding:.05em .1em}
+.welcome p{color:#7a3a8f;opacity:1}
+.shelf h3{color:#a8266f;font-family:var(--script2);font-size:1.3rem;letter-spacing:.04em;text-transform:none;font-weight:700}
+.shelf::after{background:linear-gradient(#fff,#f7c2e0 55%,#d77db5);box-shadow:0 10px 18px rgba(176,48,127,.3)}
+.item small{color:#b0307f}
+.card{background:#fff3fa;color:#4b1d5e}
+.card .price{color:#d6338f}
+.card button{background:#ffd9ec;color:#6b2a9a}
+#modal #m-gift{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff}
+.shelf.eterno .etag{background:linear-gradient(135deg,#f2b81c,#ffdc6a);color:#4b1d5e}

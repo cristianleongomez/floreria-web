@@ -1,0 +1,123 @@
+/* ===== Tarjetas y pedidos por WhatsApp (#tarjetas) · usa el tema D.J ===== */
+.tj-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem;margin-top:2rem;align-items:start}
+@media (max-width:900px){.tj-grid{grid-template-columns:minmax(0,1fr)}}
+.tj-grid [hidden]{display:none !important}
+.tj-paso{border:0;padding:0;margin:0 0 1.2rem;min-width:0}
+.tj-paso+.tj-paso{border-top:1px solid var(--line);padding-top:.4rem}
+.tj-paso legend{font-family:var(--script2);font-weight:700;color:#a8266f;font-size:1.4rem;padding:0;margin-bottom:.8rem;display:flex;align-items:center;gap:.55rem}
+.tj-paso+.tj-paso legend{float:left;width:100%;margin-top:.8rem}
+.tj-paso legend+*{clear:both}
+.tj-paso legend i{font:700 .85rem system-ui,sans-serif;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pk),var(--pu))}
+.tj-paso .fld{min-width:0}
+.tj-paso .fld textarea{min-height:104px}
+.tj-paso [aria-invalid="true"]{border-color:#c62857;box-shadow:0 0 0 3px rgba(198,40,87,.18)}
+.tj-desc{font-size:.88rem;color:#86408f;margin:-.4rem 0 .9rem}
+.tj-desc:empty{display:none}
+
+/* Adicionales y estilos: casillas y radios con aspecto de tarjeta */
+.tj-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.55rem}
+.tj-estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.55rem;margin-bottom:1rem}
+.tj-extra,.tj-estilos label{position:relative;cursor:pointer}
+.tj-extra input,.tj-estilos input{position:absolute;opacity:0;pointer-events:none}
+.tj-extra>span{display:flex;flex-direction:column;gap:.2rem;height:100%;padding:.7rem .8rem;border-radius:14px;border:1px solid rgba(176,48,127,.28);background:#fffafd}
+.tj-extra b{font-size:.9rem;color:#4b1d5e}
+.tj-extra small{font-size:.78rem;color:#86408f;line-height:1.35}
+.tj-extra em{font-style:normal;font-weight:700;font-size:.85rem;color:#b0307f;margin-top:auto}
+.tj-extra input:checked+span{border-color:var(--pk);background:#ffe9f5;box-shadow:0 0 0 2px var(--pk)}
+.tj-estilos span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;height:100%;min-height:76px;padding:.5rem;border-radius:12px;text-align:center;font-size:.78rem;line-height:1.25;border:1px solid rgba(120,40,120,.25)}
+.tj-estilos span i{font-style:normal;font-size:1.25rem;line-height:1}
+.tj-estilos input:checked+span{outline:3px solid var(--pk);outline-offset:1px}
+.tj-extra input:focus-visible+span,.tj-estilos input:focus-visible+span{outline:3px solid var(--bl);outline-offset:2px}
+
+.tj-frases{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+.tj-frases button{font:inherit;font-size:.86rem;line-height:1.4;text-align:left;cursor:pointer;color:#5d2f73;background:rgba(214,51,143,.06);border:1px solid transparent;border-radius:12px;padding:.55rem .75rem}
+.tj-frases button:hover{background:rgba(214,51,143,.13)}
+.tj-frases button[aria-pressed="true"]{border-color:var(--pk);background:#fff}
+.tj-cont{font-size:.78rem;color:#86408f;text-align:right;margin:-.7rem 0 .8rem}
+.tj-cont.lleno{color:#98103a;font-weight:700}
+
+/* Columna de vista previa y resumen */
+.tj-lado{min-width:0;position:sticky;top:.8rem}
+.tj-lado .panel:first-child{margin-top:0}
+@media (max-width:900px),(max-height:820px){.tj-lado{position:static}}
+.tj-marco{margin-bottom:.9rem}
+.tj-total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;color:#86408f}
+.tj-total b{font:700 1.8rem Georgia,serif;color:#a8266f}
+.tj-det{margin-top:.6rem}
+.tj-det summary{cursor:pointer;color:#6b3aa8;font-size:.9rem}
+.tj-det pre{font:.86rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin-top:.6rem;padding:.8rem 1rem;background:#e7f7dd;color:#1f2d1a;border-radius:4px 16px 16px 16px}
+#tj-err{background:#fde4ee;border-radius:12px;padding:.7rem .9rem}
+#tj-err ul{margin:.3rem 0 0 1.2rem}
+.tj-lado .actions{margin-top:.9rem}
+.tj-lado .actions .btn{flex:1 1 150px}
+.tj-lado .actions .tj-enviar{flex-basis:100%;padding:.95rem 1.2rem;font-size:1rem}
+.btn.ghost.tj-hecho{background:#e6f6ec;color:#1d6b3a;border-color:#2faa63}
+#tj-ok{line-height:1.5}
+.tj-copia{width:100%;min-height:150px;margin-top:.8rem;font:.85rem/1.45 system-ui,sans-serif;padding:.7rem;border-radius:12px;border:1px solid rgba(176,48,127,.3)}
+
+/* ===== La tarjeta ===== */
+/* Proporción A6 horizontal. Las medidas van en cqw para que se vea igual en pantalla y en papel.
+   --k lo ajusta vistas/tarjetas.js cuando el texto no cabe. */
+.tj-marco{container-type:inline-size}
+.tj-card{--k:1;position:relative;width:100%;aspect-ratio:148/105;overflow:hidden;display:flex;flex-direction:column;padding:8cqw 10cqw 4cqw;text-align:center;border-radius:2.4cqw;box-shadow:0 14px 34px rgba(120,40,120,.2);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tj-cuerpo{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:calc(2.6cqw * var(--k))}
+.tj-cuerpo>*{flex:none}
+.tj-card p{margin:0;overflow-wrap:anywhere}
+.tj-para{font-size:calc(5cqw * var(--k));line-height:1.25;padding:0 .2em}
+.tj-texto{font-size:calc(5.2cqw * var(--k));line-height:1.4;white-space:pre-line}
+.tj-texto.tj-vacio{opacity:.45;font-style:italic}
+.tj-de{font-size:calc(4.6cqw * var(--k));line-height:1.25;padding:0 .2em;text-align:right}
+.tj-card .tj-marca{font:600 2.3cqw system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.65;padding-top:2cqw}
+.tj-adorno{position:absolute;font-style:normal;line-height:1;pointer-events:none}
+.tj-adorno--a{top:2.8cqw;left:3.8cqw}
+.tj-adorno--b{bottom:2.8cqw;right:3.8cqw;transform:rotate(180deg)}
+.tj-card::before{content:"";position:absolute;pointer-events:none}
+
+/* Clásica Elegante: marfil, doble filete dorado, serifa */
+.tj-card--clasica{background:#fdf9ee;color:#3d2b16;font-family:Georgia,"Times New Roman",serif}
+.tj-card.tj-card--clasica::before{inset:2.4cqw;border:.7cqw double #b8912f}
+.tj-card--clasica .tj-adorno{font-size:7cqw;color:#a37f22}
+.tj-card--clasica .tj-adorno--a{left:50%;transform:translateX(-50%)}
+.tj-card--clasica .tj-adorno--b{right:50%;transform:translateX(50%) rotate(180deg);display:none}
+
+/* Romántica Floral: rosa con flores en las esquinas, letra caligráfica */
+.tj-card--floral{background:radial-gradient(circle at 0 0,#ffc4de 0,transparent 42%),radial-gradient(circle at 100% 100%,#e6c4ff 0,transparent 42%),#fff0f7;color:#8a1f5e;font-family:var(--script2)}
+.tj-card--floral .tj-para,.tj-card--floral .tj-de{font-family:var(--script);font-size:calc(5.8cqw * var(--k))}
+.tj-card--floral .tj-texto{font-weight:700;font-size:calc(5.2cqw * var(--k));line-height:1.35}
+.tj-card--floral .tj-adorno{font-size:9cqw}
+.tj-card.tj-card--floral::before{inset:2.4cqw;border:.35cqw solid rgba(214,51,143,.35);border-radius:2cqw}
+
+/* Minimalista Moderna: blanco, alineada a la izquierda, una barra de color */
+.tj-card--minimal{background:#fff;color:#1c1b22;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;border:1px solid #e8e5ec}
+.tj-card.tj-card--minimal::before{left:0;top:0;bottom:0;width:2.4cqw;background:linear-gradient(#d6338f,#6b3aa8)}
+.tj-card--minimal .tj-adorno{display:none}
+.tj-card--minimal .tj-para,.tj-card--minimal .tj-de{padding:0}
+.tj-card--minimal .tj-para{font-weight:700;font-size:calc(4cqw * var(--k));letter-spacing:.08em;text-transform:uppercase;color:#b0307f}
+.tj-card--minimal .tj-texto{font-weight:300;font-size:calc(5.4cqw * var(--k))}
+.tj-card--minimal .tj-de{text-align:left;font-size:calc(3.8cqw * var(--k))}
+
+/* Celebración: degradado de la marca con confeti */
+.tj-card--fiesta{color:#fff;font-family:var(--script2);text-shadow:0 1px 6px rgba(60,10,80,.45);
+  background:radial-gradient(circle,#ffe27a 0 1.1cqw,transparent 1.3cqw) 0 0/19cqw 23cqw,radial-gradient(circle,#7fe0ff 0 .8cqw,transparent 1cqw) 9cqw 7cqw/23cqw 17cqw,radial-gradient(circle,#ffa0d2 0 .9cqw,transparent 1.1cqw) 4cqw 12cqw/15cqw 27cqw,linear-gradient(135deg,#d6338f,#8a35b5 55%,#4a3aa8)}
+.tj-card.tj-card--fiesta::before{inset:4cqw;background:rgba(74,24,110,.55);border-radius:2cqw}
+.tj-card--fiesta>:not(.tj-adorno){position:relative}
+.tj-card--fiesta .tj-para,.tj-card--fiesta .tj-de{font-weight:700;color:#ffe7a3}
+.tj-card--fiesta .tj-texto{font-weight:700;font-size:calc(5.6cqw * var(--k))}
+.tj-card--fiesta .tj-adorno{font-size:8cqw;z-index:1;text-shadow:none}
+
+/* Las miniaturas del selector reutilizan fondo, color y letra de cada estilo */
+.tj-estilos .tj-card--fiesta{background-size:60px 70px,70px 55px,50px 80px,auto}
+.tj-estilos .tj-mini{font-weight:700}
+.tj-estilos .tj-card--clasica{border-color:#b8912f}
+.tj-estilos .tj-card--minimal{text-align:center;border-color:#cfc9d6;border-left:6px solid #d6338f}
+.tj-estilos .tj-card--fiesta{background:linear-gradient(135deg,#d6338f,#4a3aa8)}
+
+/* ===== Impresión: solo la tarjeta ===== */
+#tj-print{position:fixed;left:-10000px;top:0;width:148mm;container-type:inline-size}
+@page tj-hoja{margin:12mm}
+@media print{
+  html,body.tj-imprimiendo{height:auto !important;min-height:0 !important;overflow:visible !important;background:#fff !important}
+  body.tj-imprimiendo>*:not(#tj-print){display:none !important}
+  body.tj-imprimiendo #tj-print{page:tj-hoja;position:static;width:148mm;margin:0 auto;padding-top:3mm}
+  body.tj-imprimiendo #tj-print .tj-card{box-shadow:none;outline:.2mm dashed #999;outline-offset:2mm;break-inside:avoid}
+}

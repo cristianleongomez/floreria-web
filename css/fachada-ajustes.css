@@ -1,0 +1,64 @@
+/* Puntos invisibles sobre cada producto (siguen siendo clicables) */
+.vh,.vh2{background:transparent !important;box-shadow:none !important;-webkit-tap-highlight-color:transparent;outline:none}
+.vh svg,.vh2 i{display:none}
+.vh::after,.vh2::after{display:none}
+.vh:hover,.vh2:hover,.vh:focus-visible,.vh2:focus-visible,.vh.act,.vh2.act{background:transparent !important;transform:translate(-50%,-50%)}
+.vh{width:6.5%}.vh2{width:8%}
+/* Sin líneas de neón alrededor de las ventanas */
+#wz::before,#wz2::before,#wz:hover::before,#wz2:hover::before,#wz:focus-visible::before,#wz2:focus-visible::before{display:none !important;box-shadow:none !important;animation:none !important}
+#wz,#wz2{outline:none;-webkit-tap-highlight-color:transparent}
+/* Celular / pantallas altas: fachada recortada para verla más de cerca (capa nueva) */
+#stage #photoM{display:none}
+@media (max-aspect-ratio:5/4){
+  #facade{grid-template-columns:100%}
+  #stage{justify-self:center}
+  #stage #photo{display:none}
+  #stage #photoM{display:block}
+  #stage{--w:min(100vw, calc(100vh * 1024 / 798));height:calc(var(--w) * 798 / 1024);transform-origin:50.6% 66.9%}
+  #door{left:42.2%;top:48.1%;width:16.8%;height:37.6%}
+  #hint{left:50.6%;top:39%}
+  #wz{left:12.5%;top:46.7%;width:18.6%;height:36%}
+  #wh{left:25%;top:45.6%}
+  #wz2{left:74%;top:47.4%;width:17.8%;height:34.7%}
+  #wh2{left:77.5%;top:46.3%}
+  #hint,#wh,#wh2{font-size:clamp(12px,3.4vw,16px)}
+}
+/* Neón de ventanas: trazo fino con un cometa que recorre el marco (distinto al resplandor de la puerta) */
+.neon{filter:drop-shadow(0 0 2px #ff9fd2) drop-shadow(0 0 5px rgba(255,120,190,.65))}
+.neon .base{stroke:#ffc2e3;stroke-width:1.2;opacity:.55;animation:none}
+.neon .run{stroke:#fff;stroke-width:2.4;stroke-dasharray:9 91}
+.neon .run.b{display:none}
+.neon circle{display:none}
+/* Neón celeste suave y fino, como el de la puerta: pulsa y alumbra más al pasar por encima */
+.neon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.neon polygon{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke:#bfe6ff;stroke-width:1.4;
+  filter:drop-shadow(0 0 2px rgba(190,230,255,.95)) drop-shadow(0 0 8px rgba(120,195,255,.7));
+  animation:nPulse 2.2s ease-in-out infinite;transition:stroke-width .25s,filter .25s}
+@keyframes nPulse{0%,100%{opacity:.45}50%{opacity:1}}
+#wz:hover ~ .neon .nl,#wz:focus-visible ~ .neon .nl,#wz2:hover ~ .neon .nr,#wz2:focus-visible ~ .neon .nr{
+  animation:none;opacity:1;stroke:#fff;stroke-width:2.2;
+  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(140,205,255,.95)) drop-shadow(0 0 26px rgba(110,185,255,.85))}
+#stage.win .neon{opacity:0;transition:opacity .3s}
+.neon.m{display:none}
+@media (max-aspect-ratio:5/4){.neon.d{display:none}.neon.m{display:block}}
+@media (prefers-reduced-motion:reduce){.neon polygon{animation:none;opacity:.9}}
+/* Computador: la foto de la calle continúa la fachada hacia abajo (la pantalla muestra solo una franja, el resto queda fuera) */
+#streetD{position:absolute;left:0;top:83.92%;width:100%;height:calc(var(--w) * 290 / 1024);pointer-events:none}
+#streetD img{width:100%;height:100%;display:block}
+#stage{align-self:end;margin-bottom:calc(var(--w) * 198 / 1024 * .4)}   /* deja ver ~40% de la calle y baja la fachada al borde inferior */
+#bg{background:linear-gradient(#5aa6ee 0%,#85ccfb 25%,#85ccfb 100%)}      /* cielo del mismo tono que la foto (si sobra espacio arriba) */
+#stage{box-shadow:none}
+#stage #photo{-webkit-mask-image:linear-gradient(transparent 0,#000 12%);mask-image:linear-gradient(transparent 0,#000 12%)}
+/* Celular: la foto de la calle (vereda + cebra) continúa la fachada hacia abajo */
+#street{display:none}
+@media (max-aspect-ratio:5/4){
+  /* la tira entra 122px (de 798) sobre la base de la fachada y se funde con ella; el resto cuelga debajo */
+  #stage{align-self:center;margin-bottom:calc(var(--w) * 279 / 1024)}   /* fachada + calle quedan pegadas al borde inferior: la calle llega hasta abajo del celular */
+  #bg{background:linear-gradient(#4f9fee 0%,#7dc6fb 20%,#7dc6fb 100%)}   /* cielo del mismo tono que el de la foto */
+  #stage #photoM{-webkit-mask-image:linear-gradient(transparent 0,#000 20%);mask-image:linear-gradient(transparent 0,#000 20%)}   /* el borde superior de la foto se funde con el cielo */
+  #streetD{display:none}
+  #street{display:block;position:absolute;left:0;top:84.71%;width:100%;height:calc(var(--w) * 401 / 1024);pointer-events:none}
+  #street img{width:100%;height:100%;display:block}
+  /* asfalto que continúa hacia abajo si la pantalla es más alta que la foto */
+  #street::after{content:"";position:absolute;left:-60vw;right:-60vw;top:calc(100% - 1px);height:100vh;background:linear-gradient(rgba(60,60,63,0),#333335 85%),url(../assets/img/asfalto.png) 0 0/100% 100% no-repeat}
+}

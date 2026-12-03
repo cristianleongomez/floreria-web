@@ -1,0 +1,4 @@
+#shop .items,#shop .eitems,.pgrid,#jar .grid,.extras{perspective:900px}
+#shop .item,#shop .eitem,.pcard,.rc,.xcard{will-change:translate,scale,rotate}
+.vbox .vimg{transform-origin:0 0;will-change:transform}
+.vbox .sc-hint{position:absolute;left:0;right:0;bottom:.6rem;text-align:center;pointer-events:none;font:600 .78rem system-ui;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);transition:opacity .5s;z-index:3}

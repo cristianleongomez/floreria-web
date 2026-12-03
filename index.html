@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floristería · Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Estilos: el orden importa (las reglas posteriores sobrescriben a las anteriores) -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navegacion-paginas.css">
+<link rel="stylesheet" href="css/peluches.css">
+<link rel="stylesheet" href="css/caja-regalo.css">
+<link rel="stylesheet" href="css/vitrinas.css">
+<link rel="stylesheet" href="css/tema-dj.css">
+<link rel="stylesheet" href="css/fachada-ajustes.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/fifo.css">
+<link rel="stylesheet" href="css/peluches-neon.css">
+<link rel="stylesheet" href="css/visor-jardin.css">
+<link rel="stylesheet" href="css/efectos-scroll.css">
+<link rel="stylesheet" href="css/pasarela.css">
+<link rel="stylesheet" href="css/pasarela-ajustes.css">
+<link rel="stylesheet" href="css/tarjetas.css">
+<link rel="stylesheet" href="css/promos.css">
+<link rel="stylesheet" href="css/pasillo.css">
+<!-- Sistema visual "glassy" botánico y layout compartido: siempre al final -->
+<link rel="stylesheet" href="css/glassy.css">
+</head>
+<body>
+
+<!-- ============ FACHADA ============ -->
+<section id="facade" aria-label="Fachada de la floristería">
+  <div id="bg"></div>
+  <div id="stage">
+    <img id="photo" src="assets/img/fachada-escritorio.jpg" alt="Fachada de la floristería en la esquina, con puerta abierta y flores a la vista">
+    <img id="photoM" alt="Floristería D.J, fachada de la esquina" src="assets/img/fachada-movil.jpg">
+    <div id="street" aria-hidden="true"><img alt="" src="assets/img/calle-movil.jpg"></div>
+    <div id="streetD" aria-hidden="true"><img alt="" src="assets/img/calle-escritorio.jpg"></div>
+        <button id="door" type="button" aria-label="Entrar a la floristería"></button>
+    <div id="hint">Toca la puerta para entrar</div>
+  </div>
+</section>
+<div id="flash"></div>
+
+<!-- Selector de respaldo (solo aparece si la foto no carga) -->
+<label id="picker">Elige tu foto de la fachada: <input type="file" accept="image/*" id="file"></label>
+
+<!-- ============ INTERIOR ============ -->
+<main id="shop" aria-label="Catálogo de flores">
+  <header class="bar">
+    <h1>Floristería <span>✿</span></h1>
+    <button id="exit" type="button">← Salir a la calle</button>
+  </header>
+
+  <div class="welcome">
+    <h2>Bienvenido, pasa y mira con calma</h2>
+    <p>Toca cualquier flor para ver su detalle y pedirla por WhatsApp.</p>
+  </div>
+
+  <div class="shelves" id="shelves"></div>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <div class="big" id="m-emoji"></div>
+    <h4 id="m-name"></h4>
+    <p id="m-desc"></p>
+    <div class="price" id="m-price"></div>
+    <a id="m-wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <button type="button" id="m-close">Cerrar</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVEGACIÓN Y SECCIONES (capa nueva)
+     ============================================================ -->
+<header id="nav">
+  <a class="brand" href="#inicio" data-r="inicio"><i>✿</i><span id="brandName">Floristería</span></a>
+  <button id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <nav id="menu" aria-label="Principal">
+    <a href="#inicio"    data-r="inicio">Inicio</a>
+    <a href="#promos"    data-r="promos">Promos<span id="promo-badge" hidden></span></a>
+    <a href="#quienes"   data-r="quienes">Quiénes somos</a>
+    <a href="#historia"  data-r="historia">Historia</a>
+    <a href="#tarjetas"  data-r="tarjetas">Tarjetas</a>
+    <a href="#admin"     data-r="admin" class="admin">Administrador</a>
+  </nav>
+</header>
+
+<!-- ===== Quiénes somos ===== -->
+<section class="page" id="pg-quienes" aria-label="Quiénes somos">
+  <div class="wrap">
+    <div class="eyebrow">Quiénes somos</div>
+    <h2>El arte de regalar flores, hecho a mano</h2>
+    <div class="rule"></div>
+    <p class="lead">Floristería D.J es una floristería de barrio con alma de taller artesanal. Cada ramo, cada arreglo y cada detalle se arma al momento, con flores frescas y con la atención de quien sabe que detrás de cada pedido hay una historia: un cumpleaños, un reencuentro, una disculpa, un agradecimiento.</p>
+
+    <div class="band">
+      <div><h3>Nuestra misión</h3><p>Acompañar los momentos que importan con flores frescas, bien cuidadas y diseñadas con criterio, a precios justos y con un servicio cercano y puntual.</p></div>
+      <div><h3>Nuestra visión</h3><p>Ser la floristería de confianza de nuestra comunidad: la primera que se recuerda cuando hay algo que celebrar, agradecer o acompañar.</p></div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card2"><div class="ico">🌻</div><h3>Frescura</h3><p>Flores seleccionadas cada día, para que duren más en casa de quien las recibe.</p></div>
+      <div class="card2"><div class="ico">🎨</div><h3>Arte floral</h3><p>Composiciones con color, textura y equilibrio: ningún ramo se arma en serie.</p></div>
+      <div class="card2"><div class="ico">🤝</div><h3>Cercanía</h3><p>Te escuchamos, te asesoramos y diseñamos según tu presupuesto y la ocasión.</p></div>
+      <div class="card2"><div class="ico">⏱️</div><h3>Puntualidad</h3><p>Cuidamos cada entrega como si fuera la nuestra, porque hay fechas que no esperan.</p></div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card2"><h3>Ramos y arreglos</h3><p>Rosas, girasoles, tulipanes, hortensias y flores de temporada para toda ocasión.</p></div>
+      <div class="card2"><h3>Ramos eternos hechos a mano</h3><p>Flores que no se marchitan, hechas una a una por nosotros. Un regalo que dura años.</p></div>
+      <div class="card2"><h3>Plantas y detalles</h3><p>Suculentas, cactus y matas de interior, además de complementos para acompañar tu regalo.</p></div>
+      <div class="card2"><h3>Pedidos especiales</h3><p>Eventos, aniversarios, condolencias y decoración. Cuéntanos tu idea y la hacemos florecer.</p></div>
+    </div>
+
+    <div style="margin-top:2.4rem;display:flex;gap:.8rem;flex-wrap:wrap">
+      <a class="btn" href="#contacto" data-r="contacto">Hablemos de tu pedido</a>
+      <a class="btn ghost" href="#historia" data-r="historia">Conoce nuestra historia</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Historia ===== -->
+<section class="page" id="pg-historia" aria-label="Historia">
+  <div class="wrap">
+    <div class="eyebrow">Nuestra historia</div>
+    <h2>De una esquina del barrio a tus momentos especiales</h2>
+    <div class="rule"></div>
+    <p class="lead">Así creció Floristería D.J: poco a poco, flor por flor y cliente por cliente.</p>
+    <div class="timeline" id="timeline"></div>
+    <p class="hint-edit">Los capítulos de esta línea de tiempo son un texto de ejemplo: se editan en <code>SITIO.historia</code>, al inicio del script de navegación.</p>
+    <div style="margin-top:1.6rem"><a class="btn" href="#inicio" data-r="inicio">Visitar la tienda</a></div>
+  </div>
+</section>
+
+<!-- ===== Contacto ===== -->
+<!-- ===== Contacto · Arma tu regalo ===== -->
+<section class="page" id="pg-contacto" aria-label="Contacto y armar tu regalo">
+  <div class="wrap">
+    <div class="eyebrow">Contacto · Arma tu regalo</div>
+    <h2>Arma tu regalo, nosotros lo hacemos realidad</h2>
+    <div class="rule"></div>
+    <p class="lead">Ve sumando a tu caja de regalo las flores, el peluche, los chocolates y los detalles que quieras. Cuando esté lista, cuéntanos para quién es y la preparamos.</p>
+
+    <div class="gwrap">
+      <div>
+        <div class="gbox" id="gbox">
+          <div class="gb-art" id="gb-art"></div>
+          <h3>Mi caja de regalo <small id="gb-n"></small></h3>
+          <ul id="gb-list"></ul>
+          <div class="gb-empty" id="gb-empty">Tu caja está vacía.<br>Agrega flores, un peluche o un ramo eterno y aparecerán aquí.</div>
+          <div class="gb-total"><span>Total estimado</span><b id="gb-total">$ 0</b></div>
+          <div class="gb-note">Sin costo de tarjeta. El domicilio se confirma por WhatsApp.</div>
+          <button class="gb-clear" id="gb-clear" type="button">Vaciar caja</button>
+        </div>
+
+        <div class="panel2">
+          <h3>Agrega más detalles</h3>
+          <p class="sub">Haz tu regalo aún más especial con un detalle extra.</p>
+          <div class="extras" id="gb-extras"></div>
+          <div class="seguir">
+            <button class="btn ghost" type="button" data-go="flores">🌹 Seguir con las flores</button>
+            <button class="btn ghost" type="button" data-go="peluches">🧸 Elegir un peluche</button>
+            <button class="btn ghost" type="button" data-go="eternos">♾️ Ramos eternos</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" id="giftForm" novalidate>
+        <h3>¿Para quién es el regalo?</h3>
+        <div class="f2">
+          <div class="fld"><label for="rg-n">Tu nombre</label><input id="rg-n" name="nombre" required autocomplete="name"></div>
+          <div class="fld"><label for="rg-t">Tu teléfono</label><input id="rg-t" name="tel" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="fld"><label for="rg-p">Nombre de quien lo recibe</label><input id="rg-p" name="para" placeholder="Por ejemplo: Laura"></div>
+        <div class="fld"><label for="rg-c">Mensaje para la tarjeta</label><textarea id="rg-c" name="tarjeta" maxlength="240" placeholder="Escribe aquí lo que quieres decirle…"></textarea></div>
+        <div class="f2">
+          <div class="fld"><label for="rg-f">Fecha de entrega</label><input id="rg-f" name="fecha" type="date"></div>
+          <div class="fld"><label for="rg-h">Hora preferida</label>
+            <select id="rg-h" name="hora"><option>En cualquier momento</option><option>Mañana (8 a. m. – 12 m.)</option><option>Tarde (12 m. – 6 p. m.)</option><option>Noche (6 – 8 p. m.)</option></select></div>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Forma de entrega">
+          <label><input type="radio" name="entrega" value="domicilio" checked><span>🛵 A domicilio</span></label>
+          <label><input type="radio" name="entrega" value="tienda"><span>🏪 Recoger en tienda</span></label>
+        </div>
+        <div class="fld" id="rg-dirw"><label for="rg-d">Dirección de entrega</label><input id="rg-d" name="dir" autocomplete="street-address" placeholder="Calle, número, barrio, referencias"></div>
+        <div class="fld"><label for="rg-o">Notas (opcional)</label><input id="rg-o" name="notas" placeholder="Colores favoritos, alergias, sorpresas…"></div>
+        <div class="actions"><button class="btn wa" type="submit" style="flex:1 1 100%;padding:.95rem 1.2rem;font-size:1rem">Enviar mi regalo por WhatsApp</button></div>
+        <div class="gerr" id="rg-err" role="alert"></div>
+        <div id="rg-ok" role="status"></div>
+      </form>
+    </div>
+
+    <h3 class="sec-t">Visítanos o escríbenos</h3>
+    <div class="cinfo2">
+      <div class="cbox"><div class="ico">📞</div><div><b>Teléfono y WhatsApp</b><a id="c-tel" href="#"></a><br><a id="c-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div>
+      <div class="cbox"><div class="ico">📍</div><div><b>Ubicación</b><span id="c-dir"></span>
+        <div class="mapbox"><div><div class="pin">📍</div><p id="c-dir2"></p><a class="btn sm" id="c-map" href="#" target="_blank" rel="noopener">Cómo llegar</a></div></div></div></div>
+      <div class="cbox"><div class="ico">🕒</div><div><b>Horario</b><dl class="hours" id="c-hor"></dl></div></div>
+      <div class="cbox"><div class="ico">✉️</div><div><b>Instagram y redes</b><a id="c-mail" href="#"></a><div class="socials" id="c-soc"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tarjetas y pedidos por WhatsApp ===== -->
+<section class="page" id="pg-tarjetas" aria-label="Tarjetas y pedidos por WhatsApp">
+  <div class="wrap">
+    <div class="eyebrow">Tarjetas y pedidos</div>
+    <h2>Dilo con flores y una tarjeta</h2>
+    <div class="rule"></div>
+    <p class="lead">Elige tu arreglo, diseña la tarjeta y envíanos el pedido por WhatsApp. Los campos con * son obligatorios.</p>
+    <div class="tj-grid"></div>
+  </div>
+</section>
+
+<!-- ===== Promos de temporada y flash ===== -->
+<section class="page" id="pg-promos" aria-label="Promos de temporada y flash">
+  <div class="wrap">
+    <div class="eyebrow">Temporada y ofertas flash</div>
+    <h2>Promos que duran poco</h2>
+    <div class="rule"></div>
+    <p class="lead">Combos de temporada con unidades limitadas. Reserva el tuyo y confírmalo por WhatsApp.</p>
+    <p id="promo-msg" role="status"></p>
+    <div class="promo-grid" id="promo-grid"><p class="promo-vacio">Cargando promos…</p></div>
+    <div class="promo-pie">
+      <p>Las unidades y los precios se confirman por WhatsApp. El domicilio no está incluido.</p>
+      <button class="btn ghost sm" type="button" data-promo="gestionar">⚙ Gestionar promos</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Administrador ===== -->
+<section class="page" id="pg-admin" aria-label="Administrador">
+  <div class="wrap">
+    <div class="gate" id="gate">
+      <form class="form" id="gateForm" autocomplete="on">
+        <div class="lock">🔐</div>
+        <h3>Panel de administración</h3>
+        <p>Ingresa tu usuario y clave para gestionar pedidos, clientes e inventario.</p>
+        <div class="fld"><label for="g-user">Usuario</label><input id="g-user" name="username" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username"></div>
+        <div class="fld"><label for="g-pin">Clave</label><div style="position:relative"><input id="g-pin" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="g-eye" aria-pressed="false">👁 Ver</button></div></div>
+        <button class="btn" type="button" id="g-go" style="width:100%">Entrar</button>
+        <div class="err" id="g-err">Usuario o clave incorrectos.</div>
+        <p class="hint2" id="g-stat" style="color:#b3261e">⚠ El panel aún no ha cargado. Si este aviso no cambia a “Panel activo”, abre el archivo en Chrome o Edge.</p>
+        <p class="hint2">¿Olvidaste la clave? Esta clave solo protege la vista del panel en este navegador.</p>
+      </form>
+    </div>
+
+    <div class="adm" id="adm">
+      <div class="adm-top">
+        <div><div class="eyebrow">Administrador</div><h2 style="max-width:none">Panel de gestión</h2></div>
+        <div class="adm-user"><span id="a-who"></span><button class="btn ghost sm" id="a-out" type="button">Cerrar sesión</button></div>
+      </div>
+      <div id="a-alert"></div>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-t="resumen"    aria-selected="true">Resumen</button>
+        <button role="tab" data-t="pedidos"    aria-selected="false">Pedidos y clientes</button>
+        <button role="tab" data-t="inventario" aria-selected="false">Inventario</button>
+        <button role="tab" data-t="frescura"   aria-selected="false">Frescura y stock</button>
+        <button role="tab" data-t="promos"     aria-selected="false">Promos flash</button>
+        <button role="tab" data-t="galeria"    aria-selected="false">Galería</button>
+        <button role="tab" data-t="mensajes"   aria-selected="false">Mensajes</button>
+        <button role="tab" data-t="config"     aria-selected="false">Configuración</button>
+      </div>
+      <div id="tab-body"></div>
+      <div id="fifo-root" hidden></div>
+      <div id="promos-root" hidden></div>
+      <p class="note">Los datos del panel se guardan solo en este navegador. Para que varios dispositivos compartan la información hace falta conectar un servidor o base de datos. Descarga un respaldo desde Configuración con frecuencia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Scripts: el orden importa -->
+<script src="js/config/negocio.js"></script>
+<script src="js/config/servidor.js"></script>
+<script src="js/config/admin.js"></script>
+<script src="js/config/medios.js"></script>
+<script src="js/datos/flores.js"></script>
+<script src="js/datos/peluches.js"></script>
+<script src="js/datos/ramos.js"></script>
+<script src="js/datos/regalos.js"></script>
+<script src="js/datos/pasillo-foto.js"></script>
+<script src="js/datos/pasillo-imagen.js"></script>
+<script src="js/datos/tarjetas.js"></script>
+<script src="js/datos/promos.js"></script>
+<script src="js/vistas/tienda.js"></script>
+<script src="js/logica/navegacion.js"></script>
+<script src="js/vistas/peluches.js"></script>
+<script src="js/vistas/caja-regalo.js"></script>
+<script src="js/vistas/vitrina-regalos.js"></script>
+<script src="js/vistas/marca.js"></script>
+<script src="js/vistas/neon.js"></script>
+<script src="js/types/fifo.types.js"></script>
+<script src="js/utils/fifoEngine.js"></script>
+<script src="js/services/fifoStorageService.js"></script>
+<script src="js/components/fifo/fifoUi.js"></script>
+<script src="js/components/fifo/FifoKpiCards.js"></script>
+<script src="js/components/fifo/FifoBatchTable.js"></script>
+<script src="js/components/fifo/LotEntryModal.js"></script>
+<script src="js/components/fifo/QuickDispatchModal.js"></script>
+<script src="js/components/fifo/MovementLogDrawer.js"></script>
+<script src="js/components/fifo/FifoDashboard.js"></script>
+<script src="js/logica/promos.js"></script>
+<script src="js/services/promosService.js"></script>
+<script src="js/services/promosSupabase.js"></script>
+<script src="js/vistas/promos.js"></script>
+<script src="js/vistas/promos-admin.js"></script>
+<script src="js/vistas/iconos.js"></script>
+<script src="js/vistas/tablero.js"></script>
+<script src="js/logica/admin.js"></script>
+<script src="js/vistas/visor-jardin.js"></script>
+<script src="js/vistas/efectos-scroll.js"></script>
+<script src="js/vistas/pasarela.js"></script>
+<script src="js/vistas/pasarela-acceso.js"></script>
+<!-- Pasillo con foto: usa los botones del catálogo que crean tienda.js y caja-regalo.js -->
+<script src="js/vistas/pasillo-foto.js"></script>
+<script src="js/logica/tarjetas-pedido.js"></script>
+<script src="js/vistas/tarjetas.js"></script>
+<!-- Layout compartido: último, porque reorganiza el menú ya completo -->
+<script src="js/vistas/layout.js"></script>
+</body>
+</html>

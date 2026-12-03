@@ -1,0 +1,49 @@
+/* La ventana de peluches abre directo la pasarela 3D 360° ciberpunk: se oculta la vista con la foto de la vitrina */
+#vit,#pp{display:none !important}
+/* Pasarela 3D: sin cuadros Superior/Media/Inferior/22 peluches */
+#ps .tabs{display:none !important}
+#ps .nm,#ps .idx,#ps .ctabs,#ps .cb{display:none !important}
+#ps .nv{top:38%}
+#ps .dock{max-width:100% !important;bottom:0 !important;padding:.3rem 1rem .8rem}
+
+/* Cuadro de datos del peluche (nombre, características, precio, agregar a la caja): al lado izquierdo, siempre visible.
+   La clase .movil la pone vistas/pasarela.js en pantalla vertical. */
+#ps{--pw:clamp(240px,27vw,320px)}
+#ps .card{position:absolute;left:16px;right:auto;top:14px;bottom:26px;width:var(--pw);height:fit-content;max-height:calc(100% - 40px);margin:auto 0;max-width:none;box-sizing:border-box;
+  display:block;padding:14px;overflow:hidden auto;scrollbar-width:thin;z-index:6;
+  opacity:1 !important;visibility:visible !important;pointer-events:auto !important;transform:none !important}
+#ps .card::before{display:none}
+#ps .bm,#ps .bl,#ps .br{display:flex;flex-direction:column;min-width:0}
+#ps .bm{gap:10px}
+#ps .bl{gap:9px}
+#ps .br{gap:8px;padding-top:10px;border-top:1px solid rgba(251,246,236,.18)}
+#ps .card .tags{display:flex;flex-wrap:wrap;gap:4px}
+#ps:not(.movil) .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#ps .chips button small{display:block;opacity:.7}
+#ps textarea{flex:0 0 auto;min-height:0}
+#ps .pr{flex:0 0 auto}
+#ps:not(.movil) .pr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+#ps .buy{display:grid;grid-template-columns:6.4em 1fr;align-items:stretch;gap:8px}
+#ps .qty{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-width:0}
+#ps .qty button{width:auto;padding:0}
+#ps .qty b{min-width:1.1em;text-align:center}
+#ps .go{min-width:0;min-height:3.2em;padding:.6em .5em;clip-path:none}
+
+/* Escritorio: lo demás se corre para no quedar debajo del cuadro */
+#ps:not(.movil) .rd{display:none}
+#ps:not(.movil) .nv.p{left:calc(var(--pw) + 32px)}
+#ps:not(.movil) .badge{left:calc(50% + var(--pw) / 2 + 8px)}
+#ps:not(.movil) .hint{left:calc(var(--pw) + 16px)}
+
+/* Pantalla vertical: no cabe al lado, va debajo de la base en dos columnas */
+#ps.movil .nv{top:30%}
+#ps.movil .card{left:var(--bx,8px);top:var(--by,60%);bottom:auto;width:var(--bw,320px);height:var(--bh,120px);max-height:none;margin:0;padding:.55em .7em;font-size:var(--fs,13px);overflow:hidden}
+#ps.movil .bm{display:grid;grid-template-columns:1.3fr 1fr;gap:.6em;height:100%;align-items:center}
+#ps.movil .bl{gap:.3em;justify-content:center}
+#ps.movil .br{gap:.38em;padding:0;border:0;justify-content:center}
+#ps.movil .card .tags{gap:.25em}
+#ps.movil .card.sm .tags{display:none}
+#ps.movil .chips{gap:.3em}
+#ps.movil .chips button small{display:inline;margin-left:.35em}
+#ps.movil .pr small{display:block}
+#ps.movil .buy{grid-template-columns:7em 1fr;gap:.4em}
