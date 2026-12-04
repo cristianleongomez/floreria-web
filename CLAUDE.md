@@ -173,7 +173,7 @@ Pestaña "Frescura y stock" del panel. Se carga en este orden, antes de `logica/
 - `#nav` es la única cabecera y se ve en todas las interfaces. `#shop header.bar` está oculta, pero `#exit` sigue en el DOM porque el código lo pulsa.
 - Una vista nueva necesita su entrada en `VISTAS` (`layout.js`) y, si lleva enlace, en `ENLACES`. Las vistas que no son rutas se detectan por la clase de su contenedor.
 - `--nav-h` = `--bar-h` + `--sub-h`. Las capas a pantalla completa deben empezar en `--nav-h`.
-- Los colores nuevos son las variables `--dj-*`. La paleta la fija `glassy.css`; los colores rosados de los archivos anteriores quedan sobrescritos. La tarjeta imprimible (`.tj-card`), el logo y los lienzos de la pasarela conservan los suyos.
+- Los colores nuevos son las variables `--dj-*`. La paleta la fija `glassy.css`; los colores rosados de los archivos anteriores quedan sobrescritos. La tarjeta imprimible (`.tj-card`), el logo y la pasarela `#ps` (peluches, con su estilo ciberpunk original) conservan los suyos.
 - Los datos de ejemplo del tablero salen solo si no hay ningún pedido, van etiquetados y nunca se guardan.
 - No se usan React, `framer-motion` ni `lucide-react`: las animaciones son CSS y `element.animate`.
 

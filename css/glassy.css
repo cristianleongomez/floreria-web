@@ -452,40 +452,6 @@
 #jar .rc{color:var(--dj-tinta);font-family:var(--dj-texto);background:var(--vidrio-denso)}
 #jar .rc small{color:var(--dj-tenue)}
 
-#ps{--c:#ecc9d6;--m:#f0c3b6;--v:#bc8197;color:#f7e7ed;font-family:var(--dj-texto);
-  background:radial-gradient(circle at 50% 46%,rgba(188,129,151,.3),transparent 54%),radial-gradient(circle at 12% 92%,rgba(240,195,182,.22),transparent 42%),radial-gradient(circle at 92% 8%,rgba(233,192,119,.18),transparent 40%),linear-gradient(180deg,#491226,#581b32 60%,#6a243d)}
-#ps::after{display:none}
-#ps .floor{background:repeating-linear-gradient(90deg,rgba(236,201,214,.24) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(240,195,182,.2) 0 1px,transparent 1px 70px)}
-#ps .badge,#ps .back,#ps .nv{border-radius:999px;border:1px solid rgba(251,246,236,.3);background:rgba(251,246,236,.12);color:var(--dj-crema);box-shadow:0 14px 26px -14px rgba(0,0,0,.7);text-shadow:none;font-family:var(--dj-texto);letter-spacing:.1em;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-#ps .back:hover,#ps .nv:hover{border-color:var(--dj-miel);color:#fff;box-shadow:0 14px 26px -14px rgba(0,0,0,.7)}
-#ps .rd,#ps .hint{color:#e6c6d2;text-shadow:none;font-family:var(--dj-texto)}
-/* Cuadro de datos con letra estilo iPhone: San Francisco en equipos Apple, Inter en los demás */
-#ps .card{--ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",sans-serif;font-family:var(--ios);-webkit-font-smoothing:antialiased;border-radius:26px;line-height:1.2;background:linear-gradient(160deg,rgba(251,246,236,.17),rgba(88,27,50,.78));border:1px solid rgba(251,246,236,.26);box-shadow:0 24px 44px -22px rgba(0,0,0,.75);-webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur)}
-#ps .card h3{font:700 1.25rem/1.15 var(--ios);text-transform:none;letter-spacing:-.022em;color:#fff;text-shadow:none}
-#ps .tags span{font:500 .7rem/1.2 var(--ios);letter-spacing:-.005em;text-transform:none;color:#f1dce4;padding:3px 9px;border:0;border-radius:999px;background:rgba(251,246,236,.13)}
-#ps .lbl{color:#e6c6d2;font-family:var(--dj-texto)}
-#ps .chips button{font:600 .76rem/1.2 var(--ios);letter-spacing:-.01em;text-transform:none;text-align:center;padding:5px 2px;border:0;border-radius:12px;color:#f7e7ed;background:rgba(251,246,236,.13)}
-#ps .chips button small{font:500 .86em var(--ios)}
-#ps .chips button[aria-pressed=true]{background:var(--dj-crema);color:var(--dj-bosque);box-shadow:0 4px 12px -4px rgba(0,0,0,.5)}
-#ps textarea{font:400 .86rem var(--ios);letter-spacing:-.01em;padding:7px 12px;border-radius:12px;background:rgba(71,15,35,.5);border-color:rgba(251,246,236,.16)}
-#ps textarea:focus{border-color:var(--dj-miel);box-shadow:0 0 0 3px rgba(233,192,119,.25)}
-#ps .pr{font:700 1.6rem/1.05 var(--ios);letter-spacing:-.03em;color:var(--dj-crema);text-shadow:none}
-#ps .pr small{font:500 .74rem var(--ios);letter-spacing:0;color:var(--dj-petalo)}
-#ps .qty{border:0;border-radius:999px;background:rgba(251,246,236,.13)}
-#ps .qty button{color:var(--dj-crema);font-family:var(--ios)}
-#ps .go{font:600 .88rem/1.15 var(--ios);letter-spacing:-.01em;text-transform:none;border-radius:999px;background:linear-gradient(135deg,#f6dca6,var(--dj-miel));color:var(--dj-bosque);box-shadow:0 14px 24px -14px rgba(0,0,0,.7)}
-#ps .dots i{background:rgba(236,201,214,.25)}
-#ps .dots i.on{background:var(--dj-miel);box-shadow:none}
-/* En vertical el cuadro tiene alto fijo: la letra se mide en em y se compacta para que quepa la dedicatoria */
-#ps.movil .card{border-radius:18px;line-height:1.12}
-#ps.movil .card h3{font-size:1.1em}
-#ps.movil .tags span{font-size:.62em;padding:.2em .5em}
-#ps.movil .chips button{font-size:.68em;padding:.28em .55em;border-radius:999px}
-#ps.movil textarea{font-size:.74em;padding:.35em .6em;border-radius:10px}
-#ps.movil .pr{font-size:1.5em}
-#ps.movil .pr small{font-size:.42em;margin-top:.2em}
-#ps.movil .go{font-size:.7em}
-@media (max-width:520px){#ps.movil .card h3{font-size:.98em;line-height:1.05}#ps.movil .bl{gap:.16em}#ps.movil .chips{gap:.2em}#ps.movil .card .tags{row-gap:.15em}}
 
 /* ============================================================
    ACCESIBILIDAD Y COMPATIBILIDAD
