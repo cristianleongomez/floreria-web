@@ -1,30 +1,10 @@
 /* ============================================================
-   TARJETAS Y PEDIDOS POR WHATSAPP · datos editables
-   Los precios en COP son de ejemplo.
+   TARJETAS PARA LA CAJA DE REGALO · datos editables
+   El precio en COP es de ejemplo.
    ============================================================ */
 
-/* Los arreglos salen de CATALOGO (datos/flores.js) y RAMOS (datos/ramos.js),
-   para no escribir los precios dos veces. Para ofrecer algo que solo exista
-   en las tarjetas, agrégalo a TARJETA_PRODUCTOS_PROPIOS. */
-const TARJETA_PRODUCTOS_PROPIOS = [
-  {id:"t-primavera", g:"Arreglos para regalar", n:"Arreglo Primavera",           e:"💐", p:75000,  d:"Flores de temporada en base decorada."},
-  {id:"t-caja-rosas",g:"Arreglos para regalar", n:"Caja de rosas",               e:"🌹", p:98000,  d:"Rosas en caja con lazo."},
-  {id:"t-desayuno",  g:"Arreglos para regalar", n:"Desayuno sorpresa con flores",e:"🧺", p:120000, d:"Canasta con detalle floral. Pedir con un día de anticipación."}
-];
-
-const TARJETA_PRODUCTOS = [
-  ...TARJETA_PRODUCTOS_PROPIOS,
-  ...RAMOS.map(r => ({id:r.id, g:"Ramos del jardín", n:r.n, e:r.e, p:r.p, d:r.d})),
-  ...CATALOGO.flatMap(s => s.flores.map(f => ({id:"f-" + f.n, g:s.estante, n:f.n, e:f.e, p:f.p, d:f.d})))
-];
-
-/* marcado: true = viene seleccionado al abrir la página */
-const TARJETA_ADICIONALES = [
-  {id:"a-tarjeta", n:"Tarjeta impresa",     e:"💌", p:4000, d:"Imprimimos la tarjeta que diseñaste", marcado:true},
-  {id:"a-lazo",    n:"Cinta / lazo",        e:"🎀", p:3000, d:"Lazo decorativo en el color disponible"},
-  {id:"a-empaque", n:"Empaque de regalo",   e:"🎁", p:6000, d:"Papel y empaque especial"},
-  {id:"a-progr",   n:"Entrega programada",  e:"⏰", p:8000, d:"Priorizamos la franja que elijas"}
-];
+/* Valor de cada tarjeta. Se suma al total de la caja de regalo. */
+const TARJETA_PRECIO = 4000;
 
 /* El aspecto de cada estilo está en css/tarjetas.css (.tj-card--<id>) */
 const TARJETA_ESTILOS = [
@@ -57,11 +37,4 @@ const TARJETA_OCASIONES = [
     "Pasaba por aquí para recordarte lo importante que eres para mí.",
     "No hace falta una fecha especial para decirte que te quiero.",
     "Unas flores para alegrarte el día. ¡Que lo disfrutes!"]}
-];
-
-/* fin = hora (0-23) en que termina la franja; sirve para no ofrecer franjas de hoy que ya pasaron */
-const TARJETA_FRANJAS = [
-  {id:"manana", n:"Mañana (8 a. m. – 12 m.)",  fin:12},
-  {id:"tarde",  n:"Tarde (12 m. – 6 p. m.)",   fin:18},
-  {id:"noche",  n:"Noche (6 – 8 p. m.)",       fin:20}
 ];

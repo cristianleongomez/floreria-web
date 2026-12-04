@@ -30,9 +30,9 @@
 .q-det summary{cursor:pointer;color:#6b3aa8;font-size:.86rem}
 .q-det ul{margin:.5rem 0 0 1.1rem;font-size:.9rem;line-height:1.55;color:#5d2f73}
 .q-det p{font-size:.88rem;color:#5d2f73;margin-top:.4rem;line-height:1.5}
-.btn.sm.go{background:linear-gradient(135deg,#2faa63,#1c8a4c);box-shadow:0 6px 14px rgba(40,160,90,.3)}
-.p-desp{background:#e6f6ec;color:#1d6b3a}
-.p-low{background:#fde4ee;color:#a02050}.p-okk{background:#e6f6ec;color:#1d6b3a}
+.btn.sm.go{background:linear-gradient(135deg,#c31958,#ad0b46);box-shadow:0 6px 14px rgba(188,20,82,.3)}
+.p-desp{background:#f9e3eb;color:#901240}
+.p-low{background:#fde4ee;color:#a02050}.p-okk{background:#f9e3eb;color:#901240}
 .tbl .qty{display:inline-flex;align-items:center;gap:.35rem}
 .tbl .qty button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(120,40,120,.3);background:#fff;cursor:pointer;color:#6b3aa8;font-size:1rem;line-height:1}
 .tbl .qty input{width:64px;text-align:center}
@@ -41,4 +41,4 @@
 .tbar .fld{margin:0}
 .priv{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:#6b3aa8;color:#fff;border-radius:999px;padding:.12rem .6rem;margin-left:.5rem;vertical-align:middle}
 .cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem}
-.okmsg{color:#1d6b3a;font-size:.88rem;margin-top:.6rem;display:none}.okmsg.show{display:block}
+.okmsg{color:#901240;font-size:.88rem;margin-top:.6rem;display:none}.okmsg.show{display:block}

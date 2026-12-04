@@ -45,13 +45,13 @@
 .tj-total b{font:700 1.8rem Georgia,serif;color:#a8266f}
 .tj-det{margin-top:.6rem}
 .tj-det summary{cursor:pointer;color:#6b3aa8;font-size:.9rem}
-.tj-det pre{font:.86rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin-top:.6rem;padding:.8rem 1rem;background:#e7f7dd;color:#1f2d1a;border-radius:4px 16px 16px 16px}
+.tj-det pre{font:.86rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin-top:.6rem;padding:.8rem 1rem;background:#fbd9e5;color:#522133;border-radius:4px 16px 16px 16px}
 #tj-err{background:#fde4ee;border-radius:12px;padding:.7rem .9rem}
 #tj-err ul{margin:.3rem 0 0 1.2rem}
 .tj-lado .actions{margin-top:.9rem}
 .tj-lado .actions .btn{flex:1 1 150px}
 .tj-lado .actions .tj-enviar{flex-basis:100%;padding:.95rem 1.2rem;font-size:1rem}
-.btn.ghost.tj-hecho{background:#e6f6ec;color:#1d6b3a;border-color:#2faa63}
+.btn.ghost.tj-hecho{background:#f9e3eb;color:#901240;border-color:#c31958}
 #tj-ok{line-height:1.5}
 .tj-copia{width:100%;min-height:150px;margin-top:.8rem;font:.85rem/1.45 system-ui,sans-serif;padding:.7rem;border-radius:12px;border:1px solid rgba(176,48,127,.3)}
 
@@ -121,3 +121,10 @@
   body.tj-imprimiendo #tj-print{page:tj-hoja;position:static;width:148mm;margin:0 auto;padding-top:3mm}
   body.tj-imprimiendo #tj-print .tj-card{box-shadow:none;outline:.2mm dashed #999;outline-offset:2mm;break-inside:avoid}
 }
+
+/* ===== Tarjeta dentro de la caja de regalo y en el panel ===== */
+.tj-nota{font-size:.84rem;color:#86408f;margin:.4rem 0 0}
+.rg-tj{font-size:.9rem;margin:.2rem 0 1rem}
+.q-tj{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+@media print{body.tj-imprimiendo #tj-print .tj-card+.tj-card{margin-top:10mm}}
+.rg-tj a{color:var(--dj-arcilla);font-weight:700}

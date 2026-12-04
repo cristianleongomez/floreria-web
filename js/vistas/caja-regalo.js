@@ -125,7 +125,7 @@
   }
   function add(it){
     const f = items.find(x => x.id === it.id);
-    if(f) f.q++; else items.push({id:it.id, n:it.n, d:it.d || "", p:it.p, ico:it.ico, q:1});
+    if(f) f.q++; else items.push({id:it.id, n:it.n, d:it.d || "", p:it.p, ico:it.ico, q:1, ...(it.tj ? {tj:it.tj} : {})});   // tj = datos de una tarjeta (la imprime el administrador)
     persist(); pintar(); animar(); toast(it);
   }
   window.Regalo = {add, items:() => items.slice(), abrir:() => { location.hash = "#contacto"; }};
@@ -174,13 +174,14 @@
     if(dom && !dir){ error("Escribe la dirección de entrega, o elige recoger en tienda."); q("#rg-d").focus(); return; }
 
     const lineas = items.map(i => `• ${i.q} × ${i.n}${i.d ? " (" + i.d + ")" : ""} — ${money(i.q * i.p)}`).join("\n");
-    const para = String(f.get("para")).trim(), tarjeta = String(f.get("tarjeta")).trim(), notas = String(f.get("notas")).trim();
+    const para = String(f.get("para")).trim(), notas = String(f.get("notas")).trim();
+    const tarjetas = items.filter(i => i.tj).map(i => ({...i.tj, q:i.q}));
     const texto =
 `🎁 *Pedido de regalo — ${SITIO.nombre}*
 De: ${nombre} (${tel})${para ? "\nPara: " + para : ""}
 Entrega: ${fechaBonita(String(f.get("fecha")))} · ${f.get("hora")}
 ${dom ? "A domicilio: " + dir : "Recoger en tienda"}
-${tarjeta ? "\nTarjeta: “" + tarjeta + "”\n" : ""}
+${tarjetas.length ? "\n" + tarjetas.map(t => `Tarjeta${t.q > 1 ? " (×" + t.q + ")" : ""}: “${t.dedicatoria}”${t.de ? " — " + t.de : ""}`).join("\n") + "\n" : ""}
 *Mi caja de regalo*
 ${lineas}
 *Total estimado: ${money(total())}*${notas ? "\nNotas: " + notas : ""}`;
@@ -189,7 +190,7 @@ ${lineas}
     if(DJ.db){
       const db = DJ.db(), n = count();
       db.config = db.config || {}; db.config.seq = Math.max(db.config.seq || 0, ...db.pedidos.map(p => p.num || 0), 0) + 1;
-      db.pedidos.unshift({id:DJ.uid(), num:db.config.seq, cliente:nombre, tel, producto:`Caja de regalo (${n} ${n === 1 ? "artículo" : "artículos"})`, cant:1, total:total(), entrega:String(f.get("fecha")), hora:String(f.get("hora")), tipoEntrega:dom ? "domicilio" : "tienda", dir:dom ? dir : "", para, tarjeta, notas, items:items.map(i => ({n:i.n, d:i.d || "", q:i.q, p:i.p})), estado:"Pendiente", creado:Date.now(), origen:"web"});
+      db.pedidos.unshift({id:DJ.uid(), num:db.config.seq, cliente:nombre, tel, producto:`Caja de regalo (${n} ${n === 1 ? "artículo" : "artículos"})`, cant:1, total:total(), entrega:String(f.get("fecha")), hora:String(f.get("hora")), tipoEntrega:dom ? "domicilio" : "tienda", dir:dom ? dir : "", para, tarjetas, notas, items:items.map(i => ({n:i.n, d:i.d || "", q:i.q, p:i.p})), estado:"Pendiente", creado:Date.now(), origen:"web"});
       db.mensajes.unshift({id:DJ.uid(), nombre, telefono:tel, correo:"", asunto:"Caja de regalo", texto, ts:Date.now(), leido:false});
       DJ.save();
     }

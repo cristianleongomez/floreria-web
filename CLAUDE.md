@@ -75,7 +75,7 @@ La raíz del repositorio git es la carpeta superior (`Proyecto/`), que contiene 
 | `datos/peluches.js` | `TALLAS`, `PELUCHES` (22), `CUIDADO` |
 | `datos/ramos.js` | `TALLAS_E`, `ETERNOS` (6), `DUR`, `CUID`, `RAMOS` (jardín) |
 | `datos/regalos.js` | `EXTRAS`, `PRODUCTOS_VITRINA` (28) |
-| `datos/tarjetas.js` | `TARJETA_PRODUCTOS_PROPIOS`, `TARJETA_PRODUCTOS` (suma `RAMOS` y `CATALOGO`), `TARJETA_ADICIONALES`, `TARJETA_ESTILOS`, `TARJETA_OCASIONES`, `TARJETA_FRANJAS`, `TARJETA_MAX` |
+| `datos/tarjetas.js` | `TARJETA_PRECIO`, `TARJETA_ESTILOS`, `TARJETA_OCASIONES`, `TARJETA_MAX` |
 | `datos/promos.js` | `PROMO_TIPOS`, `PROMO_POCAS` (umbral de urgencia), `PROMOS_DEMO` |
 | `datos/pasillo-foto.js` | `PASILLO_FOTO` (zonas tocables, luces y geometría de la foto del pasillo) |
 
@@ -110,13 +110,14 @@ Estas constantes son globales: no declares el mismo nombre en el nivel superior 
 - Anima de forma continua (unos 30 cuadros por segundo en reposo; no con `prefers-reduced-motion`) y se pausa si la tienda está cerrada o tapada. Una capa nueva que la tape debe agregarse en `activo()` y en el `MutationObserver`.
 - El pasillo 3D anterior (`vistas/pasillo3d.js`, `datos/pasillo.js`, `vendor/three.min.js`) sigue en el repositorio pero no se carga. Para volver a él, cambia las etiquetas en `index.html`.
 
-### Módulo de tarjetas y pedidos (`#tarjetas`)
+### Módulo de tarjetas (`#tarjetas`)
 
-`logica/tarjetas-pedido.js` (`window.TarjetasPedido`: validación, total y mensaje, sin DOM) y `vistas/tarjetas.js` (interfaz e impresión), al final de los scripts.
+`logica/tarjetas-pedido.js` (`window.TarjetasPedido`: validación y datos, sin DOM), `vistas/tarjetas.js` (diseño de la tarjeta) y `vistas/tarjeta-impresion.js` (`window.TarjetaImpresion`), al final de los scripts.
 
-- Es independiente de la caja de regalo. Al enviar, agrega un pedido a `floristeria_admin_v1`; reenviar el mismo texto no lo duplica.
+- El cliente diseña la tarjeta y la agrega a la caja de regalo con `Regalo.add({..., tj})`; cuesta `TARJETA_PRECIO` y se suma al total de la caja. No pide datos de entrega, no envía WhatsApp y no imprime.
+- La caja guarda en el artículo `tj` = `{estilo, ocasion, dedicatoria, para, de}`. Al enviar la caja, el pedido lleva `tarjetas` (esos datos más `q`).
+- Solo el administrador imprime: cada pedido con `tarjetas` muestra "Imprimir tarjeta" (`data-act="print-tj"` en `logica/admin.js`), que llama a `TarjetaImpresion.imprimir`. Copia la tarjeta a `#tj-print` y se oculta el resto (`css/tarjetas.css`).
 - La tarjeta se mide en `cqw`; `--k` reduce la letra si el texto no cabe.
-- Para imprimir se copia la tarjeta a `#tj-print` (`beforeprint`) y se oculta el resto.
 
 ### Módulo de promos de temporada y flash (`#promos`)
 

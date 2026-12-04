@@ -153,7 +153,7 @@
           <ul id="gb-list"></ul>
           <div class="gb-empty" id="gb-empty">Tu caja está vacía.<br>Agrega flores, un peluche o un ramo eterno y aparecerán aquí.</div>
           <div class="gb-total"><span>Total estimado</span><b id="gb-total">$ 0</b></div>
-          <div class="gb-note">Sin costo de tarjeta. El domicilio se confirma por WhatsApp.</div>
+          <div class="gb-note">Cada tarjeta suma su valor al total. El domicilio se confirma por WhatsApp.</div>
           <button class="gb-clear" id="gb-clear" type="button">Vaciar caja</button>
         </div>
 
@@ -176,7 +176,7 @@
           <div class="fld"><label for="rg-t">Tu teléfono</label><input id="rg-t" name="tel" type="tel" required autocomplete="tel"></div>
         </div>
         <div class="fld"><label for="rg-p">Nombre de quien lo recibe</label><input id="rg-p" name="para" placeholder="Por ejemplo: Laura"></div>
-        <div class="fld"><label for="rg-c">Mensaje para la tarjeta</label><textarea id="rg-c" name="tarjeta" maxlength="240" placeholder="Escribe aquí lo que quieres decirle…"></textarea></div>
+        <p class="rg-tj">¿Quieres una tarjeta con dedicatoria? <a href="#tarjetas" data-r="tarjetas">Diséñala y agrégala a tu caja</a>.</p>
         <div class="f2">
           <div class="fld"><label for="rg-f">Fecha de entrega</label><input id="rg-f" name="fecha" type="date"></div>
           <div class="fld"><label for="rg-h">Hora preferida</label>
@@ -205,13 +205,13 @@
   </div>
 </section>
 
-<!-- ===== Tarjetas y pedidos por WhatsApp ===== -->
-<section class="page" id="pg-tarjetas" aria-label="Tarjetas y pedidos por WhatsApp">
+<!-- ===== Tarjetas para la caja de regalo ===== -->
+<section class="page" id="pg-tarjetas" aria-label="Tarjetas para tu caja de regalo">
   <div class="wrap">
-    <div class="eyebrow">Tarjetas y pedidos</div>
+    <div class="eyebrow">Tarjetas</div>
     <h2>Dilo con flores y una tarjeta</h2>
     <div class="rule"></div>
-    <p class="lead">Elige tu arreglo, diseña la tarjeta y envíanos el pedido por WhatsApp. Los campos con * son obligatorios.</p>
+    <p class="lead">Diseña tu tarjeta y agrégala a tu caja de regalo: su valor se suma al total del pedido.</p>
     <div class="tj-grid"></div>
   </div>
 </section>
@@ -319,6 +319,7 @@
 <script src="js/vistas/pasillo-foto.js"></script>
 <script src="js/logica/tarjetas-pedido.js"></script>
 <script src="js/vistas/tarjetas.js"></script>
+<script src="js/vistas/tarjeta-impresion.js"></script>
 <!-- Layout compartido: último, porque reorganiza el menú ya completo -->
 <script src="js/vistas/layout.js"></script>
 </body>

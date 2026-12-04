@@ -51,7 +51,7 @@
 .btn:hover{box-shadow:0 12px 26px rgba(214,51,143,.5)}
 .btn.ghost{background:rgba(255,255,255,.6);color:#6b3aa8;border:1px solid rgba(107,58,168,.45);box-shadow:none}
 .btn.ghost:hover{background:#fff}
-.btn.wa{background:#25a85a;color:#fff;box-shadow:0 8px 20px rgba(37,168,90,.3)}
+.btn.wa{background:#c40f52;color:#fff;box-shadow:0 8px 20px rgba(196,15,82,.3)}
 .btn.danger{background:#fde4ee;color:#a02050}
 .fld input,.fld select,.fld textarea{background:#fffafd;border:1px solid rgba(176,48,127,.3)}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--pk);box-shadow:0 0 0 4px rgba(214,51,143,.18)}

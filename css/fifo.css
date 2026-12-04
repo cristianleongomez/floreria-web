@@ -5,7 +5,7 @@
 .fifo-top .priv{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600}
 .fifo-top .actions{margin:0}
 #fifo-root .alerta{margin:0 0 1rem}
-.fifo-msg{color:#1d6b3a;background:#e6f6ec;border-radius:12px;padding:.65rem .9rem;font-size:.9rem;margin-bottom:1rem}
+.fifo-msg{color:#901240;background:#f9e3eb;border-radius:12px;padding:.65rem .9rem;font-size:.9rem;margin-bottom:1rem}
 .fifo-msg:empty{display:none}
 #fifo-root>.err{margin:0 0 1rem;background:#fde4ee;border-radius:12px;padding:.7rem .9rem}
 
@@ -25,13 +25,13 @@
 .fifo-badge--vencido{background:#3d1630;color:#fff}
 .fifo-badge--critico{background:#fddbe4;color:#98103a}
 .fifo-badge--atencion{background:#fff0cf;color:#7a4f00}
-.fifo-badge--fresco{background:#e6f6ec;color:#1d6b3a}
+.fifo-badge--fresco{background:#f9e3eb;color:#901240}
 .fifo-badge--agotado{background:#ece6ef;color:#5f5268}
 .fifo-row td:first-child{border-left:4px solid transparent}
 .fifo-row--vencido td:first-child{border-left-color:#3d1630}
 .fifo-row--critico td:first-child{border-left-color:#c62857}
 .fifo-row--atencion td:first-child{border-left-color:#e0a21a}
-.fifo-row--fresco td:first-child{border-left-color:#2faa63}
+.fifo-row--fresco td:first-child{border-left-color:#c31958}
 .fifo-row--critico td,.fifo-row--vencido td{background:rgba(253,228,238,.55)}
 .fifo-row--agotado{opacity:.65}
 .fifo-next{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;background:var(--pk);color:#fff;border-radius:999px;padding:.08rem .5rem;margin-left:.2rem;vertical-align:middle;white-space:nowrap}
@@ -85,7 +85,7 @@
 .fifo-totals dt{color:#86408f}
 .fifo-totals dd{text-align:right;font-weight:600}
 .fifo-log{list-style:none}
-.fifo-log li{background:#fff;border:1px solid var(--line);border-left:4px solid #2faa63;border-radius:12px;padding:.65rem .8rem;margin-bottom:.55rem}
+.fifo-log li{background:#fff;border:1px solid var(--line);border-left:4px solid #c31958;border-radius:12px;padding:.65rem .8rem;margin-bottom:.55rem}
 .fifo-log li.fifo-log--waste_wilted{border-left-color:#c62857}
 .fifo-log li.fifo-log--adjustment{border-left-color:#2f8ee0}
 .fifo-log div{display:flex;justify-content:space-between;gap:.8rem;font-size:.93rem;color:#4b1d5e}

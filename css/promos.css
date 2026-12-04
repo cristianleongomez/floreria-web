@@ -54,8 +54,8 @@
 .pm-check{display:flex;align-items:center;gap:.5rem;font-size:.93rem;color:#6b3aa8;cursor:pointer;margin-bottom:.4rem}
 .pm-check input{width:18px;height:18px;accent-color:var(--pk)}
 .pm-texto{line-height:1.55;color:#5d2f73}
-.pm-msg{font:.88rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;margin:.9rem 0;padding:.8rem 1rem;background:#e7f7dd;color:#1f2d1a;border-radius:4px 16px 16px 16px}
-.pm-estado{font-size:.86rem;color:#1d6b3a;margin-top:.6rem}
+.pm-msg{font:.88rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;margin:.9rem 0;padding:.8rem 1rem;background:#fbd9e5;color:#522133;border-radius:4px 16px 16px 16px}
+.pm-estado{font-size:.86rem;color:#901240;margin-top:.6rem}
 .pm-qty{display:flex;align-items:center;gap:.4rem}
 .pm-qty button{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(107,58,168,.4);background:#fff;color:#6b3aa8;font-size:1.2rem;line-height:1;cursor:pointer}
 .pm-qty button:disabled{opacity:.35;cursor:not-allowed}
@@ -72,10 +72,10 @@
 .pa-top .priv{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600}
 #promos-root .pa-nota{background:#fff4d6;border:1px solid #f0cf7a;color:#7a5200;border-radius:12px;padding:.65rem .9rem;margin:.9rem 0}
 .pa-cuenta{font-size:.9rem;color:#6b3aa8}
-.pa-msg{margin-top:.6rem;padding:.6rem .9rem;border-radius:12px;background:#e6f6ec;color:#1d6b3a;font-size:.9rem}
+.pa-msg{margin-top:.6rem;padding:.6rem .9rem;border-radius:12px;background:#f9e3eb;color:#901240;font-size:.9rem}
 .pa-msg:empty{display:none}
 .pa-lista{list-style:none;margin-top:.9rem;display:flex;flex-direction:column;gap:.7rem}
-.pa-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:.6rem 1.1rem;align-items:center;padding:.85rem 1rem;background:#fff;border:1px solid var(--line);border-left:5px solid #2faa63;border-radius:16px}
+.pa-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:.6rem 1.1rem;align-items:center;padding:.85rem 1rem;background:#fff;border:1px solid var(--line);border-left:5px solid #c31958;border-radius:16px}
 .pa-item--pausada{border-left-color:#a99bb0}
 .pa-item--agotada,.pa-item--finalizada{border-left-color:#c62857}
 .pa-item--programada{border-left-color:#2f8ee0}
@@ -84,7 +84,7 @@
 .pa-datos small{display:block;font-size:.82rem;color:#86408f;margin-top:.15rem;line-height:1.4}
 .pa-datos .pa-motivo{color:#6b3aa8;font-style:italic}
 .pa-pill{margin-left:.3rem;font-weight:700}
-.pa-pill--activa{background:#e6f6ec;color:#1d6b3a}
+.pa-pill--activa{background:#f9e3eb;color:#901240}
 .pa-pill--pausada{background:#ece6ef;color:#5f5268}
 .pa-pill--agotada,.pa-pill--finalizada{background:#fddbe4;color:#98103a}
 .pa-pill--programada{background:#e3eefc;color:#1c4f94}
@@ -113,7 +113,7 @@
 .pa-acceso{max-width:440px}
 #promos-root .pa-acceso .note{margin:0 0 1rem}
 .pa-acceso .err.show{margin:0 0 .6rem}
-#promos-root .pa-nota--ok{background:#e6f6ec;border-color:#9fd4b2;color:#1d6b3a}
+#promos-root .pa-nota--ok{background:#f9e3eb;border-color:#e093af;color:#901240}
 #promos-root .pa-reservas{margin-top:1.1rem}
 .pa-reserva{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.75rem 1rem;background:#fff;border:1px solid var(--line);border-radius:14px}
 .pa-reserva--anulada{opacity:.6}

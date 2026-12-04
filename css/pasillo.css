@@ -34,7 +34,7 @@
 .p3-tag span{font-size:.86rem;font-weight:800;color:var(--dj-arcilla)}
 
 .p3-ayuda{position:absolute;left:50%;bottom:1rem;z-index:2;translate:-50% 0;width:max-content;max-width:calc(100% - 2rem);padding:.55rem 1rem;pointer-events:none;text-align:center;
-  border-radius:999px;background:rgba(23,48,31,.72);border:1px solid rgba(251,246,236,.4);color:var(--dj-crema);font:600 .82rem var(--dj-texto);transition:opacity .6s}
+  border-radius:999px;background:rgba(88,27,50,.72);border:1px solid rgba(251,246,236,.4);color:var(--dj-crema);font:600 .82rem var(--dj-texto);transition:opacity .6s}
 .p3-ayuda.ida{opacity:0}
 
 .p3-modo,.p3-volver{cursor:pointer;border-radius:999px;border:1px solid var(--vidrio-borde);background:rgba(251,246,236,.9);color:var(--dj-bosque);padding:.5rem .9rem;font:700 .78rem var(--dj-texto);box-shadow:0 10px 20px -10px rgba(20,12,4,.6)}

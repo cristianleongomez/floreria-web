@@ -129,7 +129,7 @@
       <div class="q-main"><b>${esc(p.cliente)}</b>${turno === 1 ? `<span class="q-tag">Siguiente</span>` : ""}<small>Pedido #${p.num} · llegó ${fechaHora(p.creado)} · ${esc(p.producto || "")}</small></div>
       <div class="q-tot">${money(p.total)}<br>${pill(p.estado)}</div>
       <details class="q-det"><summary>Ver detalle</summary>${items}
-        ${entrega ? `<p>${entrega}</p>` : ""}${p.para ? `<p>Para: ${esc(p.para)}</p>` : ""}${p.tarjeta ? `<p>Tarjeta: “${esc(p.tarjeta)}”</p>` : ""}${p.notas ? `<p>Notas: ${esc(p.notas)}</p>` : ""}${p.tel ? `<p>Teléfono: ${esc(p.tel)}</p>` : ""}</details>
+        ${entrega ? `<p>${entrega}</p>` : ""}${p.para ? `<p>Para: ${esc(p.para)}</p>` : ""}${p.tarjeta ? `<p>Tarjeta: “${esc(p.tarjeta)}”</p>` : ""}${(p.tarjetas || []).map((t, i) => `<p class="q-tj">💌 Tarjeta${t.q > 1 ? " ×" + t.q : ""}: “${esc(t.dedicatoria)}”${t.para ? " · Para: " + esc(t.para) : ""}${t.de ? " · De: " + esc(t.de) : ""} <button class="btn ghost sm" type="button" data-act="print-tj" data-id="${p.id}" data-i="${i}">🖨️ Imprimir tarjeta</button></p>`).join("")}${p.notas ? `<p>Notas: ${esc(p.notas)}</p>` : ""}${p.tel ? `<p>Teléfono: ${esc(p.tel)}</p>` : ""}</details>
       ${acciones === false ? "" : `<div class="q-act">
         ${p.estado === "Pendiente" ? `<button class="btn ghost sm" data-act="prep" data-id="${p.id}">Empezar a preparar</button>` : ""}
         <button class="btn sm go" data-act="desp" data-id="${p.id}">Despachar ✓</button>
@@ -310,6 +310,7 @@
     const b = e.target.closest("[data-act]"); if(!b || b.tagName === "INPUT") return;
     const id = b.dataset.id, a = b.dataset.act, p = DB.pedidos.find(x => x.id === id), inv = DB.inventario.find(x => x.id === id);
     if(a === "cli"){ filtroCli = b.dataset.k || null; return render(); }
+    else if(a === "print-tj"){ const t = p && (p.tarjetas || [])[+b.dataset.i]; if(t && window.TarjetaImpresion) window.TarjetaImpresion.imprimir(t, t.q); return; }
     else if(a === "prep" && p) p.estado = "En preparación";
     else if(a === "desp" && p){
       const c = cola(); if(c.length && c[0].id !== p.id && !(await ask(`Hay ${c.indexOf(p)} pedido(s) que llegaron antes que este y siguen sin despachar. ¿Despachar este de todos modos?`))) return;
